@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\CafeProject.Entities\CafeProject.Entities.csproj" />
+    <ProjectReference Include="..\CafeProject.Core\CafeProject.Core.csproj" />
+    <ProjectReference Include="..\CafeProject.DataAccess\CafeProject.DataAccess.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

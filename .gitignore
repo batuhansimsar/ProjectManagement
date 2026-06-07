@@ -1,0 +1,32 @@
+# IDE and Editor files
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.sw?
+.DS_Store
+Thumbs.db
+
+# Build outputs (C# / dotnet)
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+PublishOutput/
+*.pyc
+
+# Frontend dependencies and builds
+node_modules/
+dist/
+dist-ssr/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Local configuration overrides
+*.local

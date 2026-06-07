@@ -1,0 +1,3759 @@
+
+================================================================================
+DOSYA: frontend/src/index.css
+================================================================================
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg-primary: #0a0d14;
+  --bg-secondary: #111827;
+  --bg-card: #1a2235;
+  --bg-card-hover: #1e2a40;
+  --border: #2a3550;
+  --border-light: #334466;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+  --accent-light: rgba(99,102,241,0.15);
+  --green: #10b981;
+  --green-light: rgba(16,185,129,0.15);
+  --yellow: #f59e0b;
+  --yellow-light: rgba(245,158,11,0.15);
+  --red: #ef4444;
+  --red-light: rgba(239,68,68,0.15);
+  --blue: #3b82f6;
+  --blue-light: rgba(59,130,246,0.15);
+  --orange: #f97316;
+  --purple: #a855f7;
+  --sidebar-w: 260px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* ===== LAYOUT ===== */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  height: 100vh;
+  z-index: 100;
+  overflow-y: auto;
+}
+
+.sidebar-logo {
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--accent), var(--purple));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.logo-text h2 { font-size: 16px; font-weight: 700; }
+.logo-text p { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+.sidebar-nav { padding: 16px 12px; flex: 1; }
+
+.nav-section-title {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  padding: 8px 8px 4px;
+  font-weight: 600;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  text-decoration: none;
+  margin-bottom: 2px;
+}
+
+.nav-item:hover { background: var(--bg-card); color: var(--text-primary); }
+.nav-item.active { background: var(--accent-light); color: var(--accent); }
+.nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+.main-content {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.topbar {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.topbar-title h1 { font-size: 20px; font-weight: 700; }
+.topbar-title p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+.page-content { padding: 28px; flex: 1; }
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  transition: all 0.2s;
+}
+
+.card:hover { border-color: var(--border-light); }
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ===== STAT CARDS ===== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: all 0.2s;
+}
+
+.stat-card:hover { border-color: var(--border-light); transform: translateY(-2px); }
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.stat-icon.purple { background: var(--accent-light); }
+.stat-icon.green { background: var(--green-light); }
+.stat-icon.yellow { background: var(--yellow-light); }
+.stat-icon.red { background: var(--red-light); }
+.stat-icon.blue { background: var(--blue-light); }
+
+.stat-value { font-size: 28px; font-weight: 800; line-height: 1; }
+.stat-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+/* ===== BADGES ===== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-green { background: var(--green-light); color: var(--green); }
+.badge-yellow { background: var(--yellow-light); color: var(--yellow); }
+.badge-red { background: var(--red-light); color: var(--red); }
+.badge-blue { background: var(--blue-light); color: var(--blue); }
+.badge-purple { background: var(--accent-light); color: var(--accent); }
+.badge-gray { background: rgba(100,116,139,0.15); color: var(--text-muted); }
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+}
+.btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { background: var(--bg-card-hover); color: var(--text-primary); }
+
+.btn-danger {
+  background: var(--red-light);
+  color: var(--red);
+  border: 1px solid rgba(239,68,68,0.3);
+}
+.btn-danger:hover { background: var(--red); color: white; }
+
+.btn-sm { padding: 6px 12px; font-size: 12px; }
+.btn-icon { padding: 8px; border-radius: 8px; }
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar {
+  height: 6px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), var(--purple));
+  transition: width 0.5s ease;
+}
+
+/* ===== GRID ===== */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+/* ===== TABLE ===== */
+.table-wrapper { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th {
+  text-align: left;
+  padding: 10px 14px;
+  color: var(--text-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--bg-card-hover); }
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 28px;
+  width: 100%;
+  max-width: 520px;
+  animation: slideUp 0.25s ease;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ===== FORM ===== */
+.form-group { margin-bottom: 16px; }
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+input, select, textarea {
+  width: 100%;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+textarea { resize: vertical; min-height: 80px; }
+select option { background: var(--bg-card); }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* ===== TASK KANBAN ===== */
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.kanban-col {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.kanban-col-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.kanban-col-title {
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kanban-col-count {
+  background: var(--border);
+  color: var(--text-muted);
+  border-radius: 20px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.task-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.task-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+.task-title { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.task-meta { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.task-category { font-size: 11px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+
+/* ===== MILESTONE ===== */
+.milestone-list { display: flex; flex-direction: column; gap: 12px; }
+
+.milestone-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: all 0.2s;
+}
+
+.milestone-item:hover { border-color: var(--border-light); }
+.milestone-item.done { opacity: 0.7; }
+
+.milestone-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 3px;
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.1);
+}
+
+.milestone-info { flex: 1; }
+.milestone-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.milestone-date { font-size: 12px; color: var(--text-muted); }
+
+/* ===== TEAM CARDS ===== */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.team-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.team-card:hover { border-color: var(--border-light); transform: translateY(-2px); }
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 auto 12px;
+  background: linear-gradient(135deg, var(--accent), var(--purple));
+  color: white;
+}
+
+.team-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.team-role { font-size: 12px; color: var(--text-muted); }
+.team-dept { font-size: 13px; color: var(--accent); margin: 6px 0; }
+.team-contact { font-size: 12px; color: var(--text-muted); margin-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+
+/* ===== BUDGET ===== */
+.budget-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.budget-stat {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+
+.budget-amount { font-size: 22px; font-weight: 800; }
+.budget-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+/* ===== PROJECT CARD ===== */
+.project-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  transition: all 0.25s;
+  cursor: pointer;
+}
+
+.project-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(99,102,241,0.15); }
+
+.project-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.project-name { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+.project-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px; }
+.project-meta { display: flex; gap: 12px; font-size: 12px; color: var(--text-muted); flex-wrap: wrap; }
+.project-meta span { display: flex; align-items: center; gap: 4px; }
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.empty-state-icon { font-size: 48px; margin-bottom: 16px; }
+.empty-state h3 { font-size: 16px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; }
+.empty-state p { font-size: 13px; }
+
+/* ===== LOADING ===== */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: var(--text-muted);
+  gap: 10px;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== ALERT ===== */
+.alert {
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.alert-warning { background: var(--yellow-light); border: 1px solid rgba(245,158,11,0.3); color: var(--yellow); }
+.alert-success { background: var(--green-light); border: 1px solid rgba(16,185,129,0.3); color: var(--green); }
+.alert-danger { background: var(--red-light); border: 1px solid rgba(239,68,68,0.3); color: var(--red); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-light); }
+
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main-content { margin-left: 0; }
+  .grid-2, .form-row { grid-template-columns: 1fr; }
+  .kanban-board { grid-template-columns: 1fr; }
+  .budget-summary { grid-template-columns: 1fr; }
+}
+
+/* ===== DROPDOWN MENU ===== */
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: 24px;
+  background: var(--bg-card-hover);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+  z-index: 100;
+  min-width: 130px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: transparent;
+  color: var(--text-primary);
+  border: none;
+  border-radius: 6px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: background 0.15s ease;
+  width: 100%;
+}
+
+.dropdown-item:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+
+
+================================================================================
+DOSYA: frontend/src/main.jsx
+================================================================================
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+
+
+
+================================================================================
+DOSYA: frontend/src/style.css
+================================================================================
+:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #16171d;
+    --border: #2e303a;
+    --code-bg: #1f2028;
+    --accent: #c084fc;
+    --accent-bg: rgba(192, 132, 252, 0.15);
+    --accent-border: rgba(192, 132, 252, 0.5);
+    --social-bg: rgba(47, 48, 58, 0.5);
+    --shadow:
+      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+p {
+  margin: 0;
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
+
+.counter {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+
+  &:hover {
+    border-color: var(--accent-border);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.hero {
+  position: relative;
+
+  .base,
+  .framework,
+  .vite {
+    inset-inline: 0;
+    margin: 0 auto;
+  }
+
+  .base {
+    width: 170px;
+    position: relative;
+    z-index: 0;
+  }
+
+  .framework,
+  .vite {
+    position: absolute;
+  }
+
+  .framework {
+    z-index: 1;
+    top: 34px;
+    height: 28px;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
+      scale(1.4);
+  }
+
+  .vite {
+    z-index: 0;
+    top: 107px;
+    height: 26px;
+    width: auto;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
+      scale(0.8);
+  }
+}
+
+#app {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+#center {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  place-content: center;
+  place-items: center;
+  flex-grow: 1;
+
+  @media (max-width: 1024px) {
+    padding: 32px 20px 24px;
+    gap: 18px;
+  }
+}
+
+#next-steps {
+  display: flex;
+  border-top: 1px solid var(--border);
+  text-align: left;
+
+  & > div {
+    flex: 1 1 0;
+    padding: 32px;
+    @media (max-width: 1024px) {
+      padding: 24px 20px;
+    }
+  }
+
+  .icon {
+    margin-bottom: 16px;
+    width: 22px;
+    height: 22px;
+  }
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+#docs {
+  border-right: 1px solid var(--border);
+
+  @media (max-width: 1024px) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  margin: 32px 0 0;
+
+  .logo {
+    height: 18px;
+  }
+
+  a {
+    color: var(--text-h);
+    font-size: 16px;
+    border-radius: 6px;
+    background: var(--social-bg);
+    display: flex;
+    padding: 6px 12px;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: box-shadow 0.3s;
+
+    &:hover {
+      box-shadow: var(--shadow);
+    }
+    .button-icon {
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    li {
+      flex: 1 1 calc(50% - 8px);
+    }
+
+    a {
+      width: 100%;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+  }
+}
+
+#spacer {
+  height: 88px;
+  border-top: 1px solid var(--border);
+  @media (max-width: 1024px) {
+    height: 48px;
+  }
+}
+
+.ticks {
+  position: relative;
+  width: 100%;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -4.5px;
+    border: 5px solid transparent;
+  }
+
+  &::before {
+    left: 0;
+    border-left-color: var(--border);
+  }
+  &::after {
+    right: 0;
+    border-right-color: var(--border);
+  }
+}
+
+
+
+================================================================================
+DOSYA: frontend/src/App.jsx
+================================================================================
+import { BrowserRouter, Routes, Route, NavLink, useLocation } from 'react-router-dom';
+import Dashboard from './pages/Dashboard';
+import Projeler from './pages/Projeler';
+import ProjeDetay from './pages/ProjeDetay';
+import Gorevler from './pages/Gorevler';
+import Butce from './pages/Butce';
+import Ekip from './pages/Ekip';
+import Milestoneler from './pages/Milestoneler';
+import {
+  LayoutDashboard, FolderKanban, CheckSquare,
+  Wallet, Users, Flag, Coffee
+} from 'lucide-react';
+import './index.css';
+
+function Sidebar() {
+  return (
+    <aside className="sidebar">
+      <div className="sidebar-logo">
+        <div className="logo-icon">☕</div>
+        <div className="logo-text">
+          <h2>KafePM</h2>
+          <p>Proje Yönetim Sistemi</p>
+        </div>
+      </div>
+      <nav className="sidebar-nav">
+        <div className="nav-section-title">Genel</div>
+        <NavLink to="/" end className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+          <LayoutDashboard size={18} /> Dashboard
+        </NavLink>
+        <NavLink to="/projeler" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+          <FolderKanban size={18} /> Projeler
+        </NavLink>
+
+        <div className="nav-section-title" style={{ marginTop: 16 }}>Proje Araçları</div>
+        <NavLink to="/gorevler" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+          <CheckSquare size={18} /> Görevler
+        </NavLink>
+        <NavLink to="/butce" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+          <Wallet size={18} /> Bütçe
+        </NavLink>
+        <NavLink to="/ekip" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+          <Users size={18} /> Ekip
+        </NavLink>
+        <NavLink to="/milestoneler" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+          <Flag size={18} /> Kilometre Taşları
+        </NavLink>
+      </nav>
+
+      <div style={{ padding: '16px', borderTop: '1px solid var(--border)' }}>
+        <div style={{ background: 'var(--accent-light)', borderRadius: 10, padding: 14 }}>
+          <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent)', marginBottom: 4 }}>☕ Kafe Açma Projesi</div>
+          <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>Beşiktaş Şube - %65 tamamlandı</div>
+          <div className="progress-bar" style={{ marginTop: 8 }}>
+            <div className="progress-fill" style={{ width: '65%' }} />
+          </div>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <div className="app-layout">
+        <Sidebar />
+        <main className="main-content">
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/projeler" element={<Projeler />} />
+            <Route path="/projeler/:id" element={<ProjeDetay />} />
+            <Route path="/gorevler" element={<Gorevler />} />
+            <Route path="/butce" element={<Butce />} />
+            <Route path="/ekip" element={<Ekip />} />
+            <Route path="/milestoneler" element={<Milestoneler />} />
+          </Routes>
+        </main>
+      </div>
+    </BrowserRouter>
+  );
+}
+
+export default App;
+
+
+
+================================================================================
+DOSYA: frontend/src/api/api.js
+================================================================================
+import axios from 'axios';
+
+const API_BASE = 'http://localhost:5062/api';
+
+const api = axios.create({ baseURL: API_BASE });
+
+export const projeApi = {
+  getAll: () => api.get('/Proje'),
+  getById: (id) => api.get(`/Proje/${id}`),
+  getDashboard: () => api.get('/Proje/dashboard'),
+  create: (data) => api.post('/Proje', data),
+  update: (id, data) => api.put(`/Proje/${id}`, data),
+  delete: (id) => api.delete(`/Proje/${id}`),
+};
+
+export const gorevApi = {
+  getByProje: (projeId) => api.get(`/Gorev/proje/${projeId}`),
+  create: (data) => api.post('/Gorev', data),
+  update: (id, data) => api.put(`/Gorev/${id}`, data),
+  delete: (id) => api.delete(`/Gorev/${id}`),
+};
+
+export const ekipApi = {
+  getByProje: (projeId) => api.get(`/EkipUyesi/proje/${projeId}`),
+  create: (data) => api.post('/EkipUyesi', data),
+  update: (id, data) => api.put(`/EkipUyesi/${id}`, data),
+  delete: (id) => api.delete(`/EkipUyesi/${id}`),
+};
+
+export const butceApi = {
+  getByProje: (projeId) => api.get(`/ButceKalemi/proje/${projeId}`),
+  create: (data) => api.post('/ButceKalemi', data),
+  update: (id, data) => api.put(`/ButceKalemi/${id}`, data),
+  delete: (id) => api.delete(`/ButceKalemi/${id}`),
+};
+
+export const milestoneApi = {
+  getByProje: (projeId) => api.get(`/Milestone/proje/${projeId}`),
+  create: (data) => api.post('/Milestone', data),
+  update: (id, data) => api.put(`/Milestone/${id}`, data),
+  delete: (id) => api.delete(`/Milestone/${id}`),
+};
+
+
+
+================================================================================
+DOSYA: frontend/src/pages/Gorevler.jsx
+================================================================================
+import { useEffect, useState } from 'react';
+import { gorevApi, projeApi } from '../api/api';
+import { Plus, CheckSquare, Trash2, Edit2, MoreVertical } from 'lucide-react';
+
+const DEMO_GOREVLER = [
+  { id: 1, projeId: 1, baslik: 'İşyeri Açma Ruhsatı Alımı', kategori: 'Ruhsat & Yasal', oncelik: 'Kritik', durum: 'Yapıldı', atananKisi: 'Ahmet Yılmaz', bitisTarihi: '2024-02-15', tamamlanmaYuzdesi: 100 },
+  { id: 2, projeId: 1, baslik: 'Gıda Güvenliği Sertifikası', kategori: 'Ruhsat & Yasal', oncelik: 'Kritik', durum: 'Yapıldı', atananKisi: 'Ahmet Yılmaz', bitisTarihi: '2024-02-28', tamamlanmaYuzdesi: 100 },
+  { id: 3, projeId: 1, baslik: 'İç Mekan Tadilat ve Dekorasyon', kategori: 'Mekan', oncelik: 'Yüksek', durum: 'Yapıldı', atananKisi: 'Mehmet Demir', bitisTarihi: '2024-04-15', tamamlanmaYuzdesi: 100 },
+  { id: 4, projeId: 1, baslik: 'Espresso Makinesi Alımı', kategori: 'Ekipman', oncelik: 'Kritik', durum: 'Yapıldı', atananKisi: 'Mehmet Demir', bitisTarihi: '2024-04-10', tamamlanmaYuzdesi: 100 },
+  { id: 5, projeId: 1, baslik: 'Barista İşe Alım ve Eğitim', kategori: 'Personel', oncelik: 'Yüksek', durum: 'Yapıldı', atananKisi: 'Fatma Kaya', bitisTarihi: '2024-05-15', tamamlanmaYuzdesi: 100 },
+  { id: 6, projeId: 1, baslik: 'Menü Tasarımı ve Fiyatlandırma', kategori: 'Menü', oncelik: 'Yüksek', durum: 'Yapılıyor', atananKisi: 'Zeynep Arslan', bitisTarihi: '2024-05-31', tamamlanmaYuzdesi: 70 },
+  { id: 7, projeId: 1, baslik: 'Tedarikçi Sözleşmeleri', kategori: 'Menü', oncelik: 'Yüksek', durum: 'Yapılıyor', atananKisi: 'Ahmet Yılmaz', bitisTarihi: '2024-05-25', tamamlanmaYuzdesi: 60 },
+  { id: 8, projeId: 1, baslik: 'Instagram ve Sosyal Medya', kategori: 'Pazarlama', oncelik: 'Orta', durum: 'Yapılıyor', atananKisi: 'Zeynep Arslan', bitisTarihi: '2024-05-30', tamamlanmaYuzdesi: 80 },
+  { id: 9, projeId: 1, baslik: 'Açılış Lansman Etkinliği', kategori: 'Pazarlama', oncelik: 'Yüksek', durum: 'Yapılacak', atananKisi: 'Zeynep Arslan', bitisTarihi: '2024-06-30', tamamlanmaYuzdesi: 0 },
+  { id: 10, projeId: 1, baslik: 'Yazarkasa ve POS Sistemi', kategori: 'Ruhsat & Yasal', oncelik: 'Kritik', durum: 'Yapılacak', atananKisi: 'Ahmet Yılmaz', bitisTarihi: '2024-06-15', tamamlanmaYuzdesi: 0 },
+];
+
+const DEMO_PROJELER = [{ id: 1, ad: 'Beşiktaş Kafe' }, { id: 2, ad: 'Kadıköy Şube' }];
+const oncelikRenk = { 'Kritik': 'badge-red', 'Yüksek': 'badge-yellow', 'Orta': 'badge-blue', 'Düşük': 'badge-gray' };
+const durumRenk = { 'Yapıldı': 'badge-green', 'Yapılıyor': 'badge-blue', 'Yapılacak': 'badge-gray' };
+const KATEGORILER = ['Ruhsat & Yasal', 'Mekan', 'Ekipman', 'Personel', 'Menü', 'Pazarlama', 'Diğer'];
+
+export default function Gorevler() {
+  const [gorevler, setGorevler] = useState([]);
+  const [projeler, setProjeler] = useState([]);
+  const [modal, setModal] = useState(false);
+  const [filtre, setFiltre] = useState('Tümü');
+  const [form, setForm] = useState({ projeId: 1, baslik: '', aciklama: '', durum: 'Yapılacak', oncelik: 'Orta', kategori: 'Mekan', atananKisi: '', bitisTarihi: '', tamamlanmaYuzdesi: 0 });
+  const [openMenuId, setOpenMenuId] = useState(null);
+
+  useEffect(() => {
+    Promise.all([gorevApi.getByProje(1), projeApi.getAll()])
+      .then(([g, p]) => { setGorevler(g.data); setProjeler(p.data); })
+      .catch(() => { setGorevler(DEMO_GOREVLER); setProjeler(DEMO_PROJELER); });
+  }, []);
+
+  useEffect(() => {
+    const handleGlobalClick = () => setOpenMenuId(null);
+    window.addEventListener('click', handleGlobalClick);
+    return () => window.removeEventListener('click', handleGlobalClick);
+  }, []);
+
+  const handleStatusChange = async (task, newStatus) => {
+    setOpenMenuId(null);
+    const updatedTask = { ...task, durum: newStatus };
+    if (newStatus === 'Yapıldı') {
+      updatedTask.tamamlanmaYuzdesi = 100;
+    } else if (newStatus === 'Yapılıyor' && updatedTask.tamamlanmaYuzdesi === 0) {
+      updatedTask.tamamlanmaYuzdesi = 20;
+    }
+    
+    setGorevler(prev => prev.map(g => g.id === task.id ? updatedTask : g));
+
+    try {
+      await gorevApi.update(task.id, updatedTask);
+    } catch (err) {
+      console.error("Status update failed", err);
+      setGorevler(prev => prev.map(g => g.id === task.id ? task : g));
+    }
+  };
+
+  const handleCreate = async () => {
+    try {
+      const res = await gorevApi.create({ ...form, projeId: Number(form.projeId), tamamlanmaYuzdesi: Number(form.tamamlanmaYuzdesi) });
+      setGorevler(prev => [res.data, ...prev]);
+    } catch {
+      setGorevler(prev => [{ ...form, id: Date.now() }, ...prev]);
+    }
+    setModal(false);
+  };
+
+  const handleDelete = async (id) => {
+    try { await gorevApi.delete(id); } catch {}
+    setGorevler(prev => prev.filter(g => g.id !== id));
+  };
+
+  const filtrelenmis = filtre === 'Tümü' ? gorevler : gorevler.filter(g => g.durum === filtre);
+  const kanbanKolonlar = filtre === 'Tümü' ? ['Yapılacak', 'Yapılıyor', 'Yapıldı'] : [filtre];
+
+  return (
+    <div>
+      <div className="topbar">
+        <div className="topbar-title"><h1>✅ Görevler</h1><p>Tüm proje görevleri</p></div>
+        <div style={{ display: 'flex', gap: 10 }}>
+          {['Tümü', 'Yapılacak', 'Yapılıyor', 'Yapıldı'].map(f => (
+            <button key={f} className={`btn ${filtre === f ? 'btn-primary' : 'btn-ghost'} btn-sm`} onClick={() => setFiltre(f)}>{f}</button>
+          ))}
+          <button className="btn btn-primary" onClick={() => setModal(true)}><Plus size={14} /> Yeni Görev</button>
+        </div>
+      </div>
+
+      <div className="page-content">
+        <div className="kanban-board" style={{ gridTemplateColumns: filtre === 'Tümü' ? 'repeat(3, 1fr)' : '1fr' }}>
+          {kanbanKolonlar.map(kolon => {
+            const kolonGorevler = filtrelenmis.filter(g => g.durum === kolon);
+            const kolonRenk = { 'Yapılacak': '#64748b', 'Yapılıyor': '#6366f1', 'Yapıldı': '#10b981' }[kolon];
+            return (
+              <div key={kolon} className="kanban-col">
+                <div className="kanban-col-header">
+                  <div className="kanban-col-title">
+                    <div style={{ width: 10, height: 10, borderRadius: '50%', background: kolonRenk }} />
+                    {kolon}
+                  </div>
+                  <span className="kanban-col-count">{kolonGorevler.length}</span>
+                </div>
+                {kolonGorevler.map(g => (
+                  <div key={g.id} className="task-card" onClick={(e) => e.stopPropagation()}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative', marginBottom: 6 }}>
+                      <div className="task-category" style={{ margin: 0 }}>{g.kategori}</div>
+                      {(g.durum === 'Yapılacak' || g.durum === 'Yapılıyor') && (
+                        <div style={{ position: 'relative' }}>
+                          <button 
+                            className="btn btn-ghost btn-sm btn-icon" 
+                            style={{ padding: '2px 4px', border: 'none', background: 'transparent' }}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setOpenMenuId(openMenuId === g.id ? null : g.id);
+                            }}
+                          >
+                            <MoreVertical size={14} />
+                          </button>
+                          {openMenuId === g.id && (
+                            <div className="dropdown-menu">
+                              {g.durum === 'Yapılacak' && (
+                                <button 
+                                  className="dropdown-item" 
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleStatusChange(g, 'Yapılıyor');
+                                  }}
+                                >
+                                  🚀 Yapılıyor Yap
+                                </button>
+                              )}
+                              {g.durum === 'Yapılıyor' && (
+                                <button 
+                                  className="dropdown-item" 
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleStatusChange(g, 'Yapıldı');
+                                  }}
+                                >
+                                  ✅ Yapıldı Yap
+                                </button>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                    <div className="task-title">{g.baslik}</div>
+                    <div className="task-meta">
+                      <span className={`badge ${oncelikRenk[g.oncelik]}`}>{g.oncelik}</span>
+                      {g.atananKisi && <span>👤 {g.atananKisi}</span>}
+                      {g.bitisTarihi && <span>📅 {new Date(g.bitisTarihi).toLocaleDateString('tr-TR')}</span>}
+                    </div>
+                    {g.durum === 'Yapılıyor' && (
+                      <div className="progress-bar" style={{ marginTop: 10 }}>
+                        <div className="progress-fill" style={{ width: `${g.tamamlanmaYuzdesi}%` }} />
+                      </div>
+                    )}
+                    <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 8 }}>
+                      <button className="btn btn-danger btn-icon btn-sm" onClick={() => handleDelete(g.id)}><Trash2 size={12} /></button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {modal && (
+        <div className="modal-overlay" onClick={e => e.target === e.currentTarget && setModal(false)}>
+          <div className="modal">
+            <div className="modal-title"><CheckSquare size={20} color="#6366f1" /> Yeni Görev Ekle</div>
+            <div className="form-group">
+              <label>Proje</label>
+              <select value={form.projeId} onChange={e => setForm({ ...form, projeId: e.target.value })}>
+                {projeler.map(p => <option key={p.id} value={p.id}>{p.ad}</option>)}
+              </select>
+            </div>
+            <div className="form-group">
+              <label>Görev Başlığı</label>
+              <input placeholder="örn: Espresso Makinesi Montajı" value={form.baslik} onChange={e => setForm({ ...form, baslik: e.target.value })} />
+            </div>
+            <div className="form-group">
+              <label>Açıklama</label>
+              <textarea value={form.aciklama} onChange={e => setForm({ ...form, aciklama: e.target.value })} />
+            </div>
+            <div className="form-row">
+              <div className="form-group">
+                <label>Kategori</label>
+                <select value={form.kategori} onChange={e => setForm({ ...form, kategori: e.target.value })}>
+                  {KATEGORILER.map(k => <option key={k}>{k}</option>)}
+                </select>
+              </div>
+              <div className="form-group">
+                <label>Öncelik</label>
+                <select value={form.oncelik} onChange={e => setForm({ ...form, oncelik: e.target.value })}>
+                  <option>Düşük</option><option>Orta</option><option>Yüksek</option><option>Kritik</option>
+                </select>
+              </div>
+            </div>
+            <div className="form-row">
+              <div className="form-group">
+                <label>Durum</label>
+                <select value={form.durum} onChange={e => setForm({ ...form, durum: e.target.value })}>
+                  <option>Yapılacak</option><option>Yapılıyor</option><option>Yapıldı</option>
+                </select>
+              </div>
+              <div className="form-group">
+                <label>Atanan Kişi</label>
+                <input placeholder="Ad Soyad" value={form.atananKisi} onChange={e => setForm({ ...form, atananKisi: e.target.value })} />
+              </div>
+            </div>
+            <div className="form-row">
+              <div className="form-group">
+                <label>Bitiş Tarihi</label>
+                <input type="date" value={form.bitisTarihi} onChange={e => setForm({ ...form, bitisTarihi: e.target.value })} />
+              </div>
+              <div className="form-group">
+                <label>Tamamlanma %</label>
+                <input type="number" min="0" max="100" value={form.tamamlanmaYuzdesi} onChange={e => setForm({ ...form, tamamlanmaYuzdesi: e.target.value })} />
+              </div>
+            </div>
+            <div className="modal-footer">
+              <button className="btn btn-ghost" onClick={() => setModal(false)}>İptal</button>
+              <button className="btn btn-primary" onClick={handleCreate} disabled={!form.baslik}>Ekle</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+
+================================================================================
+DOSYA: frontend/src/pages/Milestoneler.jsx
+================================================================================
+import { useEffect, useState } from 'react';
+import { milestoneApi } from '../api/api';
+import { Plus, Flag, CheckCircle2, Circle, Trash2 } from 'lucide-react';
+
+const DEMO = [
+  { id: 1, projeId: 1, baslik: 'Ruhsat & Lisans Tamamlandı', aciklama: 'Tüm yasal izin ve sertifikaların alınması', hedefTarih: '2024-02-28', tamamlanmaTarihi: '2024-02-25', tamamlandi: true, renk: '#10b981' },
+  { id: 2, projeId: 1, baslik: 'Mekan Hazır', aciklama: 'Tadilat, dekorasyon ve tabela tamamlandı', hedefTarih: '2024-04-30', tamamlanmaTarihi: '2024-04-28', tamamlandi: true, renk: '#10b981' },
+  { id: 3, projeId: 1, baslik: 'Ekipman Kurulumu Bitti', aciklama: 'Tüm ekipmanlar kuruldu ve test edildi', hedefTarih: '2024-05-15', tamamlanmaTarihi: '2024-05-10', tamamlandi: true, renk: '#10b981' },
+  { id: 4, projeId: 1, baslik: 'Personel Eğitimi Tamamlandı', aciklama: 'Tüm personel işe alındı ve eğitildi', hedefTarih: '2024-05-31', tamamlanmaTarihi: null, tamamlandi: false, renk: '#f59e0b' },
+  { id: 5, projeId: 1, baslik: 'Deneme İşletmesi', aciklama: 'Davetli misafirlerle 1 haftalık deneme işletmesi', hedefTarih: '2024-06-15', tamamlanmaTarihi: null, tamamlandi: false, renk: '#6366f1' },
+  { id: 6, projeId: 1, baslik: '🎉 GRAND OPENING', aciklama: 'Resmi açılış töreni ve genel hizmet başlangıcı', hedefTarih: '2024-06-30', tamamlanmaTarihi: null, tamamlandi: false, renk: '#ef4444' },
+];
+
+export default function Milestoneler() {
+  const [milestones, setMilestones] = useState([]);
+  const [modal, setModal] = useState(false);
+  const [form, setForm] = useState({ projeId: 1, baslik: '', aciklama: '', hedefTarih: '', renk: '#6366f1', tamamlandi: false });
+
+  useEffect(() => {
+    milestoneApi.getByProje(1).then(r => setMilestones(r.data)).catch(() => setMilestones(DEMO));
+  }, []);
+
+  const handleToggle = async (m) => {
+    const updated = { ...m, tamamlandi: !m.tamamlandi, tamamlanmaTarihi: !m.tamamlandi ? new Date().toISOString() : null };
+    try { await milestoneApi.update(m.id, updated); } catch {}
+    setMilestones(prev => prev.map(x => x.id === m.id ? updated : x));
+  };
+
+  const handleCreate = async () => {
+    try {
+      const res = await milestoneApi.create(form);
+      setMilestones(prev => [...prev, res.data]);
+    } catch {
+      setMilestones(prev => [...prev, { ...form, id: Date.now() }]);
+    }
+    setModal(false);
+    setForm({ projeId: 1, baslik: '', aciklama: '', hedefTarih: '', renk: '#6366f1', tamamlandi: false });
+  };
+
+  const handleDelete = async (id) => {
+    try { await milestoneApi.delete(id); } catch {}
+    setMilestones(prev => prev.filter(m => m.id !== id));
+  };
+
+  const tamamlanan = milestones.filter(m => m.tamamlandi).length;
+  const bekleyen = milestones.filter(m => !m.tamamlandi).length;
+  const yuzde = milestones.length > 0 ? Math.round((tamamlanan / milestones.length) * 100) : 0;
+
+  return (
+    <div>
+      <div className="topbar">
+        <div className="topbar-title"><h1>🏁 Kilometre Taşları</h1><p>Beşiktaş Kafe Açılışı — Ana hedefler</p></div>
+        <button className="btn btn-primary" onClick={() => setModal(true)}><Plus size={14} /> Milestone Ekle</button>
+      </div>
+
+      <div className="page-content">
+        {/* Özet */}
+        <div className="stats-grid" style={{ marginBottom: 24 }}>
+          <div className="stat-card">
+            <div className="stat-icon green"><CheckCircle2 size={20} color="#10b981" /></div>
+            <div><div className="stat-value" style={{ color: '#10b981' }}>{tamamlanan}</div><div className="stat-label">Tamamlandı</div></div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon yellow"><Circle size={20} color="#f59e0b" /></div>
+            <div><div className="stat-value" style={{ color: '#f59e0b' }}>{bekleyen}</div><div className="stat-label">Bekliyor</div></div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon purple"><Flag size={20} color="#6366f1" /></div>
+            <div><div className="stat-value" style={{ color: '#6366f1' }}>%{yuzde}</div><div className="stat-label">Tamamlanma Oranı</div></div>
+          </div>
+        </div>
+
+        {/* Genel İlerleme */}
+        <div className="card" style={{ marginBottom: 24 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10 }}>
+            <span style={{ fontWeight: 600 }}>Milestone İlerlemesi</span>
+            <span style={{ fontWeight: 800, color: '#6366f1' }}>{tamamlanan} / {milestones.length}</span>
+          </div>
+          <div className="progress-bar" style={{ height: 10 }}>
+            <div className="progress-fill" style={{ width: `${yuzde}%` }} />
+          </div>
+        </div>
+
+        {/* Timeline */}
+        <div style={{ position: 'relative' }}>
+          {/* Dikey çizgi */}
+          <div style={{ position: 'absolute', left: 20, top: 0, bottom: 0, width: 2, background: 'var(--border)', borderRadius: 2 }} />
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 12, paddingLeft: 8 }}>
+            {milestones.map((m, i) => (
+              <div key={m.id} style={{ display: 'flex', alignItems: 'flex-start', gap: 16 }}>
+                {/* Dot */}
+                <div
+                  onClick={() => handleToggle(m)}
+                  style={{
+                    width: 26, height: 26, borderRadius: '50%', flexShrink: 0,
+                    background: m.tamamlandi ? m.renk : 'var(--bg-card)',
+                    border: `3px solid ${m.renk}`,
+                    cursor: 'pointer', zIndex: 1,
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    transition: 'all 0.2s',
+                    boxShadow: m.tamamlandi ? `0 0 12px ${m.renk}66` : 'none',
+                  }}
+                  title="Tamamlandı olarak işaretle"
+                >
+                  {m.tamamlandi && <CheckCircle2 size={14} color="white" />}
+                </div>
+
+                {/* Card */}
+                <div
+                  className="card"
+                  style={{
+                    flex: 1,
+                    opacity: m.tamamlandi ? 0.75 : 1,
+                    borderLeft: `3px solid ${m.renk}`,
+                    padding: '14px 18px',
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: 15, marginBottom: 4, textDecoration: m.tamamlandi ? 'line-through' : 'none', color: m.tamamlandi ? 'var(--text-muted)' : 'var(--text-primary)' }}>
+                        {m.baslik}
+                      </div>
+                      <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 8 }}>{m.aciklama}</div>
+                      <div style={{ display: 'flex', gap: 16, fontSize: 12 }}>
+                        <span style={{ color: 'var(--text-muted)' }}>🎯 Hedef: <strong style={{ color: 'var(--text-secondary)' }}>{new Date(m.hedefTarih).toLocaleDateString('tr-TR')}</strong></span>
+                        {m.tamamlandi && m.tamamlanmaTarihi && (
+                          <span style={{ color: '#10b981' }}>✅ Tamamlandı: <strong>{new Date(m.tamamlanmaTarihi).toLocaleDateString('tr-TR')}</strong></span>
+                        )}
+                      </div>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      {m.tamamlandi
+                        ? <span className="badge badge-green">Tamamlandı</span>
+                        : <span className="badge badge-yellow">Bekliyor</span>
+                      }
+                      <button className="btn btn-danger btn-icon btn-sm" onClick={() => handleDelete(m.id)}><Trash2 size={12} /></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {modal && (
+        <div className="modal-overlay" onClick={e => e.target === e.currentTarget && setModal(false)}>
+          <div className="modal">
+            <div className="modal-title"><Flag size={20} color="#6366f1" /> Milestone Ekle</div>
+            <div className="form-group">
+              <label>Başlık</label>
+              <input placeholder="örn: Grand Opening 🎉" value={form.baslik} onChange={e => setForm({ ...form, baslik: e.target.value })} />
+            </div>
+            <div className="form-group">
+              <label>Açıklama</label>
+              <textarea value={form.aciklama} onChange={e => setForm({ ...form, aciklama: e.target.value })} />
+            </div>
+            <div className="form-row">
+              <div className="form-group">
+                <label>Hedef Tarih</label>
+                <input type="date" value={form.hedefTarih} onChange={e => setForm({ ...form, hedefTarih: e.target.value })} />
+              </div>
+              <div className="form-group">
+                <label>Renk</label>
+                <input type="color" value={form.renk} onChange={e => setForm({ ...form, renk: e.target.value })} style={{ height: 42, cursor: 'pointer' }} />
+              </div>
+            </div>
+            <div className="modal-footer">
+              <button className="btn btn-ghost" onClick={() => setModal(false)}>İptal</button>
+              <button className="btn btn-primary" onClick={handleCreate} disabled={!form.baslik || !form.hedefTarih}>Ekle</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+
+================================================================================
+DOSYA: frontend/src/pages/Butce.jsx
+================================================================================
+import { useEffect, useState } from 'react';
+import { butceApi } from '../api/api';
+import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
+import { Doughnut } from 'react-chartjs-2';
+import { Plus, Wallet, TrendingUp, TrendingDown, Trash2 } from 'lucide-react';
+
+ChartJS.register(ArcElement, Tooltip, Legend);
+
+const DEMO = [
+  { id: 1, projeId: 1, kategori: 'Kira', ad: 'Beşiktaş Mekan Kira Bedeli (6 Ay)', planlananTutar: 180000, gerceklesenTutar: 180000, durum: 'Ödendi', tedarikci: 'Bircan Emlak' },
+  { id: 2, projeId: 1, kategori: 'Tadilat & Dekorasyon', ad: 'İç Mekan Tadilat ve Dizayn', planlananTutar: 150000, gerceklesenTutar: 165000, durum: 'Ödendi', tedarikci: 'Dekor İç Mimarlık' },
+  { id: 3, projeId: 1, kategori: 'Ekipman', ad: 'Espresso Makinesi - La Marzocco GB5', planlananTutar: 75000, gerceklesenTutar: 72000, durum: 'Ödendi', tedarikci: 'Kahve Dünyası Ekipman' },
+  { id: 4, projeId: 1, kategori: 'Ekipman', ad: 'Mutfak Ekipmanları', planlananTutar: 45000, gerceklesenTutar: 26000, durum: 'Ödendi', tedarikci: 'Endüstriyel Mutfak A.Ş.' },
+  { id: 5, projeId: 1, kategori: 'Personel', ad: 'Personel Maaşları (3 Ay)', planlananTutar: 90000, gerceklesenTutar: 85000, durum: 'Onaylandı', tedarikci: null },
+  { id: 6, projeId: 1, kategori: 'Hammadde & Stok', ad: 'İlk Stok Alımı', planlananTutar: 40000, gerceklesenTutar: 38000, durum: 'Ödendi', tedarikci: 'Kolombiya Kahve' },
+  { id: 7, projeId: 1, kategori: 'Pazarlama', ad: 'Sosyal Medya Kampanyası', planlananTutar: 20000, gerceklesenTutar: 15000, durum: 'Onaylandı', tedarikci: 'Dijital Ajans Pro' },
+  { id: 8, projeId: 1, kategori: 'Lisans & Ruhsat', ad: 'Yasal Ruhsat ve Sertifikalar', planlananTutar: 15000, gerceklesenTutar: 18000, durum: 'Ödendi', tedarikci: null },
+];
+
+const KATEGORILER = ['Kira', 'Tadilat & Dekorasyon', 'Ekipman', 'Personel', 'Hammadde & Stok', 'Pazarlama', 'Lisans & Ruhsat', 'Diğer'];
+
+export default function Butce() {
+  const [butce, setButce] = useState([]);
+  const [modal, setModal] = useState(false);
+  const [form, setForm] = useState({ projeId: 1, kategori: 'Ekipman', ad: '', aciklama: '', planlananTutar: '', gerceklesenTutar: 0, durum: 'Planlandı', tedarikci: '' });
+
+  useEffect(() => {
+    butceApi.getByProje(1).then(r => setButce(r.data)).catch(() => setButce(DEMO));
+  }, []);
+
+  const toplamPlan = butce.reduce((s, b) => s + (b.planlananTutar || 0), 0);
+  const toplamGercek = butce.reduce((s, b) => s + (b.gerceklesenTutar || 0), 0);
+  const fark = toplamGercek - toplamPlan;
+
+  const handleCreate = async () => {
+    try {
+      const res = await butceApi.create({ ...form, planlananTutar: Number(form.planlananTutar), gerceklesenTutar: Number(form.gerceklesenTutar) });
+      setButce(prev => [...prev, res.data]);
+    } catch {
+      setButce(prev => [...prev, { ...form, id: Date.now(), planlananTutar: Number(form.planlananTutar), gerceklesenTutar: Number(form.gerceklesenTutar) }]);
+    }
+    setModal(false);
+  };
+
+  const handleDelete = async (id) => {
+    try { await butceApi.delete(id); } catch {}
+    setButce(prev => prev.filter(b => b.id !== id));
+  };
+
+  const chartData = {
+    labels: [...new Set(butce.map(b => b.kategori))],
+    datasets: [{
+      data: [...new Set(butce.map(b => b.kategori))].map(k =>
+        butce.filter(b => b.kategori === k).reduce((s, b) => s + b.gerceklesenTutar, 0)
+      ),
+      backgroundColor: ['#6366f1', '#10b981', '#f59e0b', '#ef4444', '#3b82f6', '#a855f7', '#f97316', '#64748b'],
+      borderWidth: 0,
+      hoverOffset: 8,
+    }],
+  };
+
+  return (
+    <div>
+      <div className="topbar">
+        <div className="topbar-title"><h1>💰 Bütçe Yönetimi</h1><p>Beşiktaş Kafe Açılışı</p></div>
+        <button className="btn btn-primary" onClick={() => setModal(true)}><Plus size={14} /> Harcama Ekle</button>
+      </div>
+
+      <div className="page-content">
+        {/* Özet */}
+        <div className="budget-summary">
+          <div className="budget-stat">
+            <div className="budget-amount" style={{ color: '#6366f1' }}>₺{toplamPlan.toLocaleString('tr-TR')}</div>
+            <div className="budget-label">📋 Planlanan Toplam</div>
+          </div>
+          <div className="budget-stat">
+            <div className="budget-amount" style={{ color: '#10b981' }}>₺{toplamGercek.toLocaleString('tr-TR')}</div>
+            <div className="budget-label">✅ Gerçekleşen Toplam</div>
+          </div>
+          <div className="budget-stat">
+            <div className="budget-amount" style={{ color: fark > 0 ? '#ef4444' : '#10b981' }}>
+              {fark > 0 ? '+' : ''}₺{Math.abs(fark).toLocaleString('tr-TR')}
+            </div>
+            <div className="budget-label">{fark > 0 ? '⚠️ Bütçe Aşımı' : '💚 Bütçe Tasarrufu'}</div>
+          </div>
+        </div>
+
+        {fark > 0 && (
+          <div className="alert alert-warning">
+            <TrendingUp size={16} /> Dikkat: Toplam bütçe ₺{Math.abs(fark).toLocaleString('tr-TR')} aşılmış durumda!
+          </div>
+        )}
+
+        <div className="grid-2" style={{ marginBottom: 24 }}>
+          <div className="card">
+            <div className="card-header">
+              <div className="card-title"><Wallet size={16} color="#6366f1" /> Kategoriye Göre Harcama</div>
+            </div>
+            <div style={{ maxHeight: 280, display: 'flex', justifyContent: 'center' }}>
+              <Doughnut data={chartData} options={{
+                responsive: true,
+                plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8', font: { family: 'Inter', size: 11 }, padding: 10 } } },
+                cutout: '65%',
+              }} />
+            </div>
+          </div>
+
+          <div className="card">
+            <div className="card-header">
+              <div className="card-title">📊 Kategori Özeti</div>
+            </div>
+            {[...new Set(butce.map(b => b.kategori))].map(k => {
+              const plan = butce.filter(b => b.kategori === k).reduce((s, b) => s + b.planlananTutar, 0);
+              const gercek = butce.filter(b => b.kategori === k).reduce((s, b) => s + b.gerceklesenTutar, 0);
+              const yuzde = plan > 0 ? Math.round((gercek / plan) * 100) : 0;
+              return (
+                <div key={k} style={{ marginBottom: 14 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, marginBottom: 4 }}>
+                    <span style={{ fontWeight: 600 }}>{k}</span>
+                    <span style={{ color: 'var(--text-muted)' }}>₺{gercek.toLocaleString('tr-TR')} / ₺{plan.toLocaleString('tr-TR')}</span>
+                  </div>
+                  <div className="progress-bar">
+                    <div className="progress-fill" style={{ width: `${Math.min(yuzde, 100)}%`, background: yuzde > 100 ? 'linear-gradient(90deg,#ef4444,#f97316)' : undefined }} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Tablo */}
+        <div className="card">
+          <div className="card-header">
+            <div className="card-title">📋 Harcama Kalemleri</div>
+          </div>
+          <div className="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kalem Adı</th>
+                  <th>Kategori</th>
+                  <th>Tedarikçi</th>
+                  <th>Planlanan</th>
+                  <th>Gerçekleşen</th>
+                  <th>Fark</th>
+                  <th>Durum</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {butce.map(b => {
+                  const f = b.gerceklesenTutar - b.planlananTutar;
+                  return (
+                    <tr key={b.id}>
+                      <td style={{ fontWeight: 600 }}>{b.ad}</td>
+                      <td><span className="badge badge-purple">{b.kategori}</span></td>
+                      <td style={{ color: 'var(--text-muted)', fontSize: 12 }}>{b.tedarikci || '—'}</td>
+                      <td style={{ fontWeight: 600 }}>₺{b.planlananTutar.toLocaleString('tr-TR')}</td>
+                      <td style={{ fontWeight: 600, color: '#10b981' }}>₺{b.gerceklesenTutar.toLocaleString('tr-TR')}</td>
+                      <td>
+                        <span style={{ color: f > 0 ? '#ef4444' : '#10b981', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4 }}>
+                          {f > 0 ? <TrendingUp size={13} /> : <TrendingDown size={13} />}
+                          {f > 0 ? '+' : ''}{f.toLocaleString('tr-TR')} ₺
+                        </span>
+                      </td>
+                      <td>
+                        <span className={`badge ${b.durum === 'Ödendi' ? 'badge-green' : b.durum === 'Onaylandı' ? 'badge-blue' : 'badge-gray'}`}>
+                          {b.durum}
+                        </span>
+                      </td>
+                      <td>
+                        <button className="btn btn-danger btn-icon btn-sm" onClick={() => handleDelete(b.id)}><Trash2 size={12} /></button>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      {modal && (
+        <div className="modal-overlay" onClick={e => e.target === e.currentTarget && setModal(false)}>
+          <div className="modal">
+            <div className="modal-title"><Wallet size={20} color="#10b981" /> Yeni Harcama Kalemi</div>
+            <div className="form-group">
+              <label>Kalem Adı</label>
+              <input placeholder="örn: Espresso Makinesi Alımı" value={form.ad} onChange={e => setForm({ ...form, ad: e.target.value })} />
+            </div>
+            <div className="form-group">
+              <label>Açıklama</label>
+              <textarea value={form.aciklama} onChange={e => setForm({ ...form, aciklama: e.target.value })} />
+            </div>
+            <div className="form-row">
+              <div className="form-group">
+                <label>Kategori</label>
+                <select value={form.kategori} onChange={e => setForm({ ...form, kategori: e.target.value })}>
+                  {KATEGORILER.map(k => <option key={k}>{k}</option>)}
+                </select>
+              </div>
+              <div className="form-group">
+                <label>Durum</label>
+                <select value={form.durum} onChange={e => setForm({ ...form, durum: e.target.value })}>
+                  <option>Planlandı</option><option>Onaylandı</option><option>Ödendi</option>
+                </select>
+              </div>
+            </div>
+            <div className="form-row">
+              <div className="form-group">
+                <label>Planlanan Tutar (₺)</label>
+                <input type="number" value={form.planlananTutar} onChange={e => setForm({ ...form, planlananTutar: e.target.value })} />
+              </div>
+              <div className="form-group">
+                <label>Gerçekleşen (₺)</label>
+                <input type="number" value={form.gerceklesenTutar} onChange={e => setForm({ ...form, gerceklesenTutar: e.target.value })} />
+              </div>
+            </div>
+            <div className="form-group">
+              <label>Tedarikçi</label>
+              <input placeholder="Firma adı" value={form.tedarikci} onChange={e => setForm({ ...form, tedarikci: e.target.value })} />
+            </div>
+            <div className="modal-footer">
+              <button className="btn btn-ghost" onClick={() => setModal(false)}>İptal</button>
+              <button className="btn btn-primary" onClick={handleCreate} disabled={!form.ad}>Kaydet</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+
+================================================================================
+DOSYA: frontend/src/pages/ProjeDetay.jsx
+================================================================================
+import { useEffect, useState } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { projeApi, gorevApi, ekipApi, milestoneApi, butceApi } from '../api/api';
+import { ArrowLeft, CheckSquare, Users, Flag, Wallet } from 'lucide-react';
+
+const durumRenk = { 'Yapıldı': 'badge-green', 'Yapılıyor': 'badge-blue', 'Yapılacak': 'badge-gray' };
+const oncelikRenk = { 'Kritik': 'badge-red', 'Yüksek': 'badge-yellow', 'Orta': 'badge-blue', 'Düşük': 'badge-gray' };
+
+export default function ProjeDetay() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const [proje, setProje] = useState(null);
+  const [gorevler, setGorevler] = useState([]);
+  const [ekip, setEkip] = useState([]);
+  const [milestones, setMilestones] = useState([]);
+  const [butce, setButce] = useState([]);
+  const [aktifTab, setAktifTab] = useState('gorevler');
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    Promise.all([
+      projeApi.getById(id),
+      gorevApi.getByProje(id),
+      ekipApi.getByProje(id),
+      milestoneApi.getByProje(id),
+      butceApi.getByProje(id),
+    ]).then(([p, g, e, m, b]) => {
+      setProje(p.data);
+      setGorevler(g.data);
+      setEkip(e.data);
+      setMilestones(m.data);
+      setButce(b.data);
+    }).catch(() => {
+      setProje({ id: 1, ad: 'İstanbul Kafe Açılışı - Beşiktaş', durum: 'Devam Ediyor', tamamlanmaYuzdesi: 65, planlananButce: 615000, gerceklesenButce: 399000 });
+    }).finally(() => setLoading(false));
+  }, [id]);
+
+  if (loading) return <div className="loading"><div className="spinner" /><span>Yükleniyor...</span></div>;
+  if (!proje) return <div className="page-content">Proje bulunamadı.</div>;
+
+  const tabs = [
+    { key: 'gorevler', label: 'Görevler', icon: <CheckSquare size={14} />, count: gorevler.length },
+    { key: 'ekip', label: 'Ekip', icon: <Users size={14} />, count: ekip.length },
+    { key: 'milestones', label: 'Kilometre Taşları', icon: <Flag size={14} />, count: milestones.length },
+    { key: 'butce', label: 'Bütçe', icon: <Wallet size={14} />, count: butce.length },
+  ];
+
+  return (
+    <div>
+      <div className="topbar">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <button className="btn btn-ghost btn-icon" onClick={() => navigate('/projeler')}><ArrowLeft size={16} /></button>
+          <div className="topbar-title">
+            <h1>☕ {proje.ad}</h1>
+            <p>{proje.aciklama || 'Proje Detayı'}</p>
+          </div>
+        </div>
+        <span className={`badge ${durumRenk[proje.durum] || 'badge-gray'}`} style={{ fontSize: 13, padding: '6px 14px' }}>{proje.durum}</span>
+      </div>
+
+      <div className="page-content">
+        {/* Özet */}
+        <div className="stats-grid" style={{ marginBottom: 24 }}>
+          <div className="stat-card">
+            <div className="stat-icon purple"><CheckSquare size={20} color="#6366f1" /></div>
+            <div><div className="stat-value" style={{ color: '#6366f1' }}>{gorevler.length}</div><div className="stat-label">Toplam Görev</div></div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon green"><CheckSquare size={20} color="#10b981" /></div>
+            <div><div className="stat-value" style={{ color: '#10b981' }}>{gorevler.filter(g => g.durum === 'Yapıldı').length}</div><div className="stat-label">Tamamlandı</div></div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon yellow"><Wallet size={20} color="#f59e0b" /></div>
+            <div><div className="stat-value" style={{ color: '#f59e0b', fontSize: 20 }}>₺{(proje.planlananButce / 1000).toFixed(0)}K</div><div className="stat-label">Planlanan Bütçe</div></div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon blue"><Users size={20} color="#3b82f6" /></div>
+            <div><div className="stat-value" style={{ color: '#3b82f6' }}>{ekip.length}</div><div className="stat-label">Ekip Üyesi</div></div>
+          </div>
+        </div>
+
+        {/* İlerleme */}
+        <div className="card" style={{ marginBottom: 20 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
+            <span style={{ fontWeight: 600 }}>Genel İlerleme</span>
+            <span style={{ fontWeight: 800, color: '#6366f1' }}>%{proje.tamamlanmaYuzdesi}</span>
+          </div>
+          <div className="progress-bar" style={{ height: 10 }}>
+            <div className="progress-fill" style={{ width: `${proje.tamamlanmaYuzdesi}%` }} />
+          </div>
+        </div>
+
+        {/* Tabs */}
+        <div style={{ display: 'flex', gap: 4, marginBottom: 20, background: 'var(--bg-secondary)', borderRadius: 10, padding: 6, border: '1px solid var(--border)' }}>
+          {tabs.map(t => (
+            <button
+              key={t.key}
+              onClick={() => setAktifTab(t.key)}
+              className={`btn ${aktifTab === t.key ? 'btn-primary' : 'btn-ghost'}`}
+              style={{ flex: 1, justifyContent: 'center', borderRadius: 7, border: 'none' }}
+            >
+              {t.icon} {t.label}
+              <span style={{ background: aktifTab === t.key ? 'rgba(255,255,255,0.2)' : 'var(--border)', borderRadius: 20, padding: '1px 7px', fontSize: 11 }}>{t.count}</span>
+            </button>
+          ))}
+        </div>
+
+        {/* Görevler Tab */}
+        {aktifTab === 'gorevler' && (
+          <div className="card">
+            <div className="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Görev</th>
+                    <th>Kategori</th>
+                    <th>Öncelik</th>
+                    <th>Durum</th>
+                    <th>Atanan</th>
+                    <th>Bitiş</th>
+                    <th>%</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {gorevler.map(g => (
+                    <tr key={g.id}>
+                      <td style={{ fontWeight: 600, maxWidth: 200 }}>{g.baslik}</td>
+                      <td><span className="badge badge-purple">{g.kategori}</span></td>
+                      <td><span className={`badge ${oncelikRenk[g.oncelik] || 'badge-gray'}`}>{g.oncelik}</span></td>
+                      <td><span className={`badge ${durumRenk[g.durum] || 'badge-gray'}`}>{g.durum}</span></td>
+                      <td style={{ color: 'var(--text-muted)', fontSize: 12 }}>{g.atananKisi || '—'}</td>
+                      <td style={{ color: 'var(--text-muted)', fontSize: 12 }}>{g.bitisTarihi ? new Date(g.bitisTarihi).toLocaleDateString('tr-TR') : '—'}</td>
+                      <td>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                          <div className="progress-bar" style={{ width: 50 }}>
+                            <div className="progress-fill" style={{ width: `${g.tamamlanmaYuzdesi}%` }} />
+                          </div>
+                          <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>{g.tamamlanmaYuzdesi}%</span>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {/* Ekip Tab */}
+        {aktifTab === 'ekip' && (
+          <div className="team-grid">
+            {ekip.map(u => (
+              <div key={u.id} className="team-card">
+                <div className="avatar">{(u.ad || '?')[0]}{(u.soyad || '')[0]}</div>
+                <div className="team-name">{u.ad} {u.soyad}</div>
+                <div className="team-dept">{u.departman}</div>
+                <span className={`badge ${u.rol === 'Proje Yöneticisi' ? 'badge-purple' : u.rol === 'Danışman' ? 'badge-yellow' : 'badge-blue'}`}>{u.rol}</span>
+                <div className="team-contact">
+                  <span>📧 {u.email}</span>
+                  <span>📱 {u.telefon}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Milestones Tab */}
+        {aktifTab === 'milestones' && (
+          <div className="milestone-list">
+            {milestones.map(m => (
+              <div key={m.id} className={`milestone-item ${m.tamamlandi ? 'done' : ''}`}>
+                <div className="milestone-dot" style={{ background: m.renk || '#6366f1' }} />
+                <div className="milestone-info">
+                  <div className="milestone-title">
+                    {m.tamamlandi ? '✅ ' : '🔲 '}{m.baslik}
+                  </div>
+                  <div className="milestone-date">{m.aciklama}</div>
+                </div>
+                <div style={{ textAlign: 'right', flexShrink: 0 }}>
+                  <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>Hedef</div>
+                  <div style={{ fontWeight: 600, fontSize: 13 }}>{new Date(m.hedefTarih).toLocaleDateString('tr-TR')}</div>
+                  {m.tamamlandi && <span className="badge badge-green" style={{ marginTop: 4 }}>Tamamlandı</span>}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Bütçe Tab */}
+        {aktifTab === 'butce' && (
+          <div className="card">
+            <div className="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Kalem</th>
+                    <th>Kategori</th>
+                    <th>Tedarikçi</th>
+                    <th>Planlanan</th>
+                    <th>Gerçekleşen</th>
+                    <th>Fark</th>
+                    <th>Durum</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {butce.map(b => {
+                    const fark = b.gerceklesenTutar - b.planlananTutar;
+                    return (
+                      <tr key={b.id}>
+                        <td style={{ fontWeight: 600 }}>{b.ad}</td>
+                        <td><span className="badge badge-purple">{b.kategori}</span></td>
+                        <td style={{ color: 'var(--text-muted)', fontSize: 12 }}>{b.tedarikci || '—'}</td>
+                        <td style={{ fontWeight: 600 }}>₺{b.planlananTutar.toLocaleString('tr-TR')}</td>
+                        <td style={{ fontWeight: 600, color: '#10b981' }}>₺{b.gerceklesenTutar.toLocaleString('tr-TR')}</td>
+                        <td style={{ fontWeight: 700, color: fark > 0 ? '#ef4444' : '#10b981' }}>
+                          {fark > 0 ? '+' : ''}{fark.toLocaleString('tr-TR')} ₺
+                        </td>
+                        <td>
+                          <span className={`badge ${b.durum === 'Ödendi' ? 'badge-green' : b.durum === 'Onaylandı' ? 'badge-blue' : 'badge-gray'}`}>
+                            {b.durum}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+
+
+================================================================================
+DOSYA: frontend/src/pages/Dashboard.jsx
+================================================================================
+import { useEffect, useState } from 'react';
+import { projeApi } from '../api/api';
+import { useNavigate } from 'react-router-dom';
+import {
+  Chart as ChartJS, ArcElement, Tooltip, Legend,
+  CategoryScale, LinearScale, BarElement, Title
+} from 'chart.js';
+import { Doughnut, Bar } from 'react-chartjs-2';
+import {
+  FolderKanban, CheckSquare, Wallet, TrendingUp,
+  Clock, CheckCircle2, AlertCircle, Coffee
+} from 'lucide-react';
+
+ChartJS.register(ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement, Title);
+
+export default function Dashboard() {
+  const [stats, setStats] = useState(null);
+  const [projeler, setProjeler] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    Promise.all([projeApi.getDashboard(), projeApi.getAll()])
+      .then(([statsRes, projelerRes]) => {
+        setStats(statsRes.data);
+        setProjeler(projelerRes.data);
+      })
+      .catch(() => {
+        // API çalışmıyorsa demo veri
+        setStats({
+          toplamProje: 2, devamEden: 1, tamamlanan: 0,
+          planlanan: 1, gecikmus: 0,
+          toplamGorev: 15, tamamlananGorev: 10,
+          toplamButce: 1095000, gerceklesenButce: 444000,
+          ortalamaTamamlanma: 37
+        });
+        setProjeler([
+          {
+            id: 1, ad: 'İstanbul Kafe Açılışı - Beşiktaş',
+            aciklama: 'Beşiktaş merkezdeki yeni kafe şubemizin açılış projesi.',
+            durum: 'Devam Ediyor', tamamlanmaYuzdesi: 65,
+            planlananButce: 615000, gerceklesenButce: 399000,
+            baslangicTarihi: '2024-01-01', bitisTarihi: '2024-06-30',
+            gorevler: Array(15).fill({}), ekipUyeleri: Array(5).fill({})
+          }
+        ]);
+      })
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) return (
+    <div>
+      <div className="topbar">
+        <div className="topbar-title"><h1>Dashboard</h1><p>Projeye genel bakış</p></div>
+      </div>
+      <div className="page-content"><div className="loading"><div className="spinner" /><span>Yükleniyor...</span></div></div>
+    </div>
+  );
+
+  const gorevDoughnut = {
+    labels: ['Tamamlandı', 'Devam Ediyor', 'Bekliyor'],
+    datasets: [{
+      data: [
+        stats?.tamamlananGorev || 10,
+        Math.round((stats?.toplamGorev - stats?.tamamlananGorev) * 0.4) || 3,
+        Math.round((stats?.toplamGorev - stats?.tamamlananGorev) * 0.6) || 2,
+      ],
+      backgroundColor: ['#10b981', '#6366f1', '#f59e0b'],
+      borderWidth: 0,
+      hoverOffset: 6,
+    }],
+  };
+
+  const butceBar = {
+    labels: ['Kira', 'Tadilat', 'Ekipman', 'Personel', 'Hammadde', 'Pazarlama', 'Ruhsat'],
+    datasets: [
+      {
+        label: 'Planlanan (₺)',
+        data: [180000, 150000, 120000, 90000, 40000, 20000, 15000],
+        backgroundColor: 'rgba(99,102,241,0.7)',
+        borderRadius: 6,
+      },
+      {
+        label: 'Gerçekleşen (₺)',
+        data: [180000, 165000, 98000, 85000, 38000, 15000, 18000],
+        backgroundColor: 'rgba(16,185,129,0.7)',
+        borderRadius: 6,
+      },
+    ],
+  };
+
+  const chartOptions = {
+    responsive: true,
+    plugins: {
+      legend: { labels: { color: '#94a3b8', font: { family: 'Inter' } } },
+    },
+    scales: {
+      x: { ticks: { color: '#64748b' }, grid: { color: 'rgba(42,53,80,0.8)' } },
+      y: { ticks: { color: '#64748b' }, grid: { color: 'rgba(42,53,80,0.8)' } },
+    },
+  };
+
+  const doughnutOptions = {
+    responsive: true,
+    plugins: {
+      legend: { position: 'bottom', labels: { color: '#94a3b8', font: { family: 'Inter' }, padding: 16 } },
+    },
+    cutout: '70%',
+  };
+
+  const durumBadge = (durum) => {
+    const map = {
+      'Devam Ediyor': 'badge-blue',
+      'Tamamlandı': 'badge-green',
+      'Planlandı': 'badge-gray',
+      'Gecikmiş': 'badge-red',
+    };
+    return map[durum] || 'badge-gray';
+  };
+
+  return (
+    <div>
+      <div className="topbar">
+        <div className="topbar-title">
+          <h1>☕ Dashboard</h1>
+          <p>Kafe Açma Projesine Genel Bakış</p>
+        </div>
+        <button className="btn btn-primary" onClick={() => navigate('/projeler')}>
+          <FolderKanban size={15} /> Projelerim
+        </button>
+      </div>
+
+      <div className="page-content">
+        {/* Stat Cards */}
+        <div className="stats-grid">
+          <div className="stat-card">
+            <div className="stat-icon purple"><FolderKanban size={22} color="#6366f1" /></div>
+            <div>
+              <div className="stat-value" style={{ color: '#6366f1' }}>{stats?.toplamProje}</div>
+              <div className="stat-label">Toplam Proje</div>
+            </div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon blue"><Clock size={22} color="#3b82f6" /></div>
+            <div>
+              <div className="stat-value" style={{ color: '#3b82f6' }}>{stats?.devamEden}</div>
+              <div className="stat-label">Devam Eden</div>
+            </div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon green"><CheckCircle2 size={22} color="#10b981" /></div>
+            <div>
+              <div className="stat-value" style={{ color: '#10b981' }}>{stats?.tamamlananGorev}</div>
+              <div className="stat-label">Tamamlanan Görev</div>
+            </div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon yellow"><CheckSquare size={22} color="#f59e0b" /></div>
+            <div>
+              <div className="stat-value" style={{ color: '#f59e0b' }}>{stats?.toplamGorev}</div>
+              <div className="stat-label">Toplam Görev</div>
+            </div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon green"><Wallet size={22} color="#10b981" /></div>
+            <div>
+              <div className="stat-value" style={{ color: '#10b981', fontSize: 20 }}>
+                ₺{((stats?.gerceklesenButce || 0) / 1000).toFixed(0)}K
+              </div>
+              <div className="stat-label">Harcanan Bütçe</div>
+            </div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon purple"><TrendingUp size={22} color="#a855f7" /></div>
+            <div>
+              <div className="stat-value" style={{ color: '#a855f7' }}>%{stats?.ortalamaTamamlanma}</div>
+              <div className="stat-label">Ort. Tamamlanma</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Charts */}
+        <div className="grid-2" style={{ marginBottom: 24 }}>
+          <div className="card">
+            <div className="card-header">
+              <div className="card-title"><CheckSquare size={16} color="#6366f1" /> Görev Durumu</div>
+            </div>
+            <div style={{ maxHeight: 250, display: 'flex', justifyContent: 'center' }}>
+              <Doughnut data={gorevDoughnut} options={doughnutOptions} />
+            </div>
+          </div>
+          <div className="card">
+            <div className="card-header">
+              <div className="card-title"><Wallet size={16} color="#10b981" /> Bütçe Karşılaştırması</div>
+            </div>
+            <Bar data={butceBar} options={chartOptions} />
+          </div>
+        </div>
+
+        {/* Proje Listesi */}
+        <div className="card">
+          <div className="card-header">
+            <div className="card-title"><Coffee size={16} color="#f59e0b" /> Aktif Projeler</div>
+            <button className="btn btn-ghost btn-sm" onClick={() => navigate('/projeler')}>Tümünü Gör</button>
+          </div>
+          {projeler.map(p => (
+            <div
+              key={p.id}
+              onClick={() => navigate(`/projeler/${p.id}`)}
+              style={{
+                display: 'flex', alignItems: 'center', gap: 16,
+                padding: '14px 0', borderBottom: '1px solid var(--border)',
+                cursor: 'pointer', transition: 'all 0.2s'
+              }}
+            >
+              <div style={{
+                width: 42, height: 42, borderRadius: 10,
+                background: 'linear-gradient(135deg, #6366f1, #a855f7)',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                fontSize: 18, flexShrink: 0
+              }}>☕</div>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontWeight: 600, fontSize: 14, marginBottom: 4 }}>{p.ad}</div>
+                <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                  <span className={`badge ${durumBadge(p.durum)}`}>{p.durum}</span>
+                  <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+                    {p.gorevler?.length || 0} görev • {p.ekipUyeleri?.length || 0} üye
+                  </span>
+                </div>
+              </div>
+              <div style={{ textAlign: 'right', minWidth: 80 }}>
+                <div style={{ fontWeight: 700, color: '#6366f1' }}>%{p.tamamlanmaYuzdesi}</div>
+                <div className="progress-bar" style={{ width: 80, marginTop: 6 }}>
+                  <div className="progress-fill" style={{ width: `${p.tamamlanmaYuzdesi}%` }} />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+
+================================================================================
+DOSYA: frontend/src/pages/Projeler.jsx
+================================================================================
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { projeApi } from '../api/api';
+import { Plus, FolderKanban, Calendar, Users, CheckSquare, Trash2, Eye } from 'lucide-react';
+
+const DEMO = [{
+  id: 1, ad: 'İstanbul Kafe Açılışı - Beşiktaş',
+  aciklama: 'Beşiktaş merkezdeki yeni kafe şubemizin açılış projesi. Tam kapsamlı kurulum, ruhsat ve pazarlama süreci.',
+  durum: 'Devam Ediyor', tamamlanmaYuzdesi: 65,
+  planlananButce: 615000, gerceklesenButce: 399000,
+  baslangicTarihi: '2024-01-01', bitisTarihi: '2024-06-30',
+  gorevler: Array(15).fill({}), ekipUyeleri: Array(5).fill({})
+}, {
+  id: 2, ad: 'Kadıköy Şube - Genişleme Projesi',
+  aciklama: 'Kadıköy\'deki ikinci şubemizin açılış ve genişleme planlaması.',
+  durum: 'Planlandı', tamamlanmaYuzdesi: 10,
+  planlananButce: 480000, gerceklesenButce: 45000,
+  baslangicTarihi: '2024-04-01', bitisTarihi: '2024-10-31',
+  gorevler: Array(3).fill({}), ekipUyeleri: Array(2).fill({})
+}];
+
+const durumRenk = { 'Devam Ediyor': 'badge-blue', 'Tamamlandı': 'badge-green', 'Planlandı': 'badge-gray', 'Gecikmiş': 'badge-red' };
+
+export default function Projeler() {
+  const [projeler, setProjeler] = useState([]);
+  const [modal, setModal] = useState(false);
+  const [form, setForm] = useState({ ad: '', aciklama: '', baslangicTarihi: '', bitisTarihi: '', planlananButce: '', durum: 'Planlandı' });
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    projeApi.getAll().then(r => setProjeler(r.data)).catch(() => setProjeler(DEMO));
+  }, []);
+
+  const handleCreate = async () => {
+    try {
+      const res = await projeApi.create({ ...form, planlananButce: Number(form.planlananButce), gerceklesenButce: 0, tamamlanmaYuzdesi: 0 });
+      setProjeler(prev => [...prev, res.data]);
+    } catch {
+      setProjeler(prev => [...prev, { ...form, id: Date.now(), tamamlanmaYuzdesi: 0, gorevler: [], ekipUyeleri: [] }]);
+    }
+    setModal(false);
+    setForm({ ad: '', aciklama: '', baslangicTarihi: '', bitisTarihi: '', planlananButce: '', durum: 'Planlandı' });
+  };
+
+  const handleDelete = async (id) => {
+    if (!confirm('Bu projeyi silmek istediğinize emin misiniz?')) return;
+    try { await projeApi.delete(id); } catch {}
+    setProjeler(prev => prev.filter(p => p.id !== id));
+  };
+
+  return (
+    <div>
+      <div className="topbar">
+        <div className="topbar-title"><h1>📁 Projeler</h1><p>{projeler.length} proje listeleniyor</p></div>
+        <button className="btn btn-primary" onClick={() => setModal(true)}>
+          <Plus size={15} /> Yeni Proje
+        </button>
+      </div>
+
+      <div className="page-content">
+        <div className="project-cards">
+          {projeler.map(p => (
+            <div key={p.id} className="project-card">
+              <div className="project-card-header">
+                <div>
+                  <div className="project-name">{p.ad}</div>
+                  <span className={`badge ${durumRenk[p.durum] || 'badge-gray'}`}>{p.durum}</span>
+                </div>
+                <div style={{ display: 'flex', gap: 8 }}>
+                  <button className="btn btn-ghost btn-icon btn-sm" onClick={() => navigate(`/projeler/${p.id}`)} title="Detay">
+                    <Eye size={14} />
+                  </button>
+                  <button className="btn btn-danger btn-icon btn-sm" onClick={() => handleDelete(p.id)} title="Sil">
+                    <Trash2 size={14} />
+                  </button>
+                </div>
+              </div>
+
+              <p className="project-desc">{p.aciklama}</p>
+
+              <div style={{ marginBottom: 14 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--text-muted)', marginBottom: 6 }}>
+                  <span>Tamamlanma</span>
+                  <span style={{ fontWeight: 700, color: '#6366f1' }}>%{p.tamamlanmaYuzdesi}</span>
+                </div>
+                <div className="progress-bar" style={{ height: 8 }}>
+                  <div className="progress-fill" style={{ width: `${p.tamamlanmaYuzdesi}%` }} />
+                </div>
+              </div>
+
+              <div className="project-meta">
+                <span><CheckSquare size={12} /> {p.gorevler?.length || 0} görev</span>
+                <span><Users size={12} /> {p.ekipUyeleri?.length || 0} üye</span>
+                <span><Calendar size={12} /> {p.bitisTarihi ? new Date(p.bitisTarihi).toLocaleDateString('tr-TR') : '—'}</span>
+              </div>
+
+              <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
+                <div>
+                  <div style={{ color: 'var(--text-muted)', fontSize: 11, marginBottom: 2 }}>Planlanan Bütçe</div>
+                  <div style={{ fontWeight: 700 }}>₺{(p.planlananButce || 0).toLocaleString('tr-TR')}</div>
+                </div>
+                <div style={{ textAlign: 'right' }}>
+                  <div style={{ color: 'var(--text-muted)', fontSize: 11, marginBottom: 2 }}>Harcanan</div>
+                  <div style={{ fontWeight: 700, color: '#10b981' }}>₺{(p.gerceklesenButce || 0).toLocaleString('tr-TR')}</div>
+                </div>
+              </div>
+
+              <button className="btn btn-primary" style={{ width: '100%', marginTop: 14, justifyContent: 'center' }} onClick={() => navigate(`/projeler/${p.id}`)}>
+                Projeyi Aç →
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {modal && (
+        <div className="modal-overlay" onClick={e => e.target === e.currentTarget && setModal(false)}>
+          <div className="modal">
+            <div className="modal-title"><FolderKanban size={20} color="#6366f1" /> Yeni Proje Oluştur</div>
+            <div className="form-group">
+              <label>Proje Adı</label>
+              <input placeholder="örn: Beşiktaş Kafe Açılışı" value={form.ad} onChange={e => setForm({ ...form, ad: e.target.value })} />
+            </div>
+            <div className="form-group">
+              <label>Açıklama</label>
+              <textarea placeholder="Proje hakkında kısa açıklama..." value={form.aciklama} onChange={e => setForm({ ...form, aciklama: e.target.value })} />
+            </div>
+            <div className="form-row">
+              <div className="form-group">
+                <label>Başlangıç Tarihi</label>
+                <input type="date" value={form.baslangicTarihi} onChange={e => setForm({ ...form, baslangicTarihi: e.target.value })} />
+              </div>
+              <div className="form-group">
+                <label>Bitiş Tarihi</label>
+                <input type="date" value={form.bitisTarihi} onChange={e => setForm({ ...form, bitisTarihi: e.target.value })} />
+              </div>
+            </div>
+            <div className="form-row">
+              <div className="form-group">
+                <label>Planlanan Bütçe (₺)</label>
+                <input type="number" placeholder="615000" value={form.planlananButce} onChange={e => setForm({ ...form, planlananButce: e.target.value })} />
+              </div>
+              <div className="form-group">
+                <label>Durum</label>
+                <select value={form.durum} onChange={e => setForm({ ...form, durum: e.target.value })}>
+                  <option>Planlandı</option>
+                  <option>Devam Ediyor</option>
+                  <option>Tamamlandı</option>
+                  <option>Gecikmiş</option>
+                </select>
+              </div>
+            </div>
+            <div className="modal-footer">
+              <button className="btn btn-ghost" onClick={() => setModal(false)}>İptal</button>
+              <button className="btn btn-primary" onClick={handleCreate} disabled={!form.ad}>Oluştur</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+
+================================================================================
+DOSYA: frontend/src/pages/Ekip.jsx
+================================================================================
+import { useEffect, useState } from 'react';
+import { ekipApi } from '../api/api';
+import { Plus, Users, Trash2, Mail, Phone } from 'lucide-react';
+
+const DEMO = [
+  { id: 1, projeId: 1, ad: 'Ahmet', soyad: 'Yılmaz', email: 'ahmet.yilmaz@kafe.com', telefon: '0532 111 2233', rol: 'Proje Yöneticisi', departman: 'Yönetim', aktifMi: true },
+  { id: 2, projeId: 1, ad: 'Fatma', soyad: 'Kaya', email: 'fatma.kaya@kafe.com', telefon: '0533 222 3344', rol: 'Ekip Üyesi', departman: 'İnsan Kaynakları', aktifMi: true },
+  { id: 3, projeId: 1, ad: 'Mehmet', soyad: 'Demir', email: 'mehmet.demir@kafe.com', telefon: '0535 333 4455', rol: 'Ekip Üyesi', departman: 'Teknik Operasyon', aktifMi: true },
+  { id: 4, projeId: 1, ad: 'Zeynep', soyad: 'Arslan', email: 'zeynep.arslan@kafe.com', telefon: '0536 444 5566', rol: 'Ekip Üyesi', departman: 'Pazarlama & Tasarım', aktifMi: true },
+  { id: 5, projeId: 1, ad: 'Dr. Kemal', soyad: 'Şahin', email: 'kemal.sahin@hukuk.com', telefon: '0212 555 6677', rol: 'Danışman', departman: 'Hukuk', aktifMi: true },
+];
+
+const rolRenk = { 'Proje Yöneticisi': 'badge-purple', 'Ekip Üyesi': 'badge-blue', 'Danışman': 'badge-yellow' };
+const avatarRenkler = ['linear-gradient(135deg,#6366f1,#a855f7)', 'linear-gradient(135deg,#10b981,#3b82f6)', 'linear-gradient(135deg,#f59e0b,#ef4444)', 'linear-gradient(135deg,#3b82f6,#6366f1)', 'linear-gradient(135deg,#a855f7,#ec4899)'];
+
+export default function Ekip() {
+  const [ekip, setEkip] = useState([]);
+  const [modal, setModal] = useState(false);
+  const [form, setForm] = useState({ projeId: 1, ad: '', soyad: '', email: '', telefon: '', rol: 'Ekip Üyesi', departman: '' });
+
+  useEffect(() => {
+    ekipApi.getByProje(1).then(r => setEkip(r.data)).catch(() => setEkip(DEMO));
+  }, []);
+
+  const handleCreate = async () => {
+    try {
+      const res = await ekipApi.create({ ...form, aktifMi: true });
+      setEkip(prev => [...prev, res.data]);
+    } catch {
+      setEkip(prev => [...prev, { ...form, id: Date.now(), aktifMi: true }]);
+    }
+    setModal(false);
+    setForm({ projeId: 1, ad: '', soyad: '', email: '', telefon: '', rol: 'Ekip Üyesi', departman: '' });
+  };
+
+  const handleDelete = async (id) => {
+    try { await ekipApi.delete(id); } catch {}
+    setEkip(prev => prev.filter(u => u.id !== id));
+  };
+
+  return (
+    <div>
+      <div className="topbar">
+        <div className="topbar-title"><h1>👥 Ekip Yönetimi</h1><p>{ekip.length} aktif ekip üyesi</p></div>
+        <button className="btn btn-primary" onClick={() => setModal(true)}><Plus size={14} /> Üye Ekle</button>
+      </div>
+
+      <div className="page-content">
+        {/* Rol özeti */}
+        <div className="stats-grid" style={{ marginBottom: 24 }}>
+          {['Proje Yöneticisi', 'Ekip Üyesi', 'Danışman'].map(rol => (
+            <div key={rol} className="stat-card">
+              <div className="stat-icon purple">
+                <Users size={20} color="#6366f1" />
+              </div>
+              <div>
+                <div className="stat-value" style={{ color: '#6366f1' }}>{ekip.filter(u => u.rol === rol).length}</div>
+                <div className="stat-label">{rol}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="team-grid">
+          {ekip.map((u, i) => (
+            <div key={u.id} className="team-card">
+              <div className="avatar" style={{ background: avatarRenkler[i % avatarRenkler.length] }}>
+                {(u.ad || '?')[0]}{(u.soyad || '')[0]}
+              </div>
+              <div className="team-name">{u.ad} {u.soyad}</div>
+              <div className="team-dept">{u.departman}</div>
+              <span className={`badge ${rolRenk[u.rol] || 'badge-gray'}`}>{u.rol}</span>
+              <div className="team-contact">
+                <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Mail size={11} /> {u.email}</span>
+                <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Phone size={11} /> {u.telefon}</span>
+              </div>
+              <button
+                className="btn btn-danger btn-sm"
+                style={{ marginTop: 14, width: '100%', justifyContent: 'center' }}
+                onClick={() => handleDelete(u.id)}
+              >
+                <Trash2 size={12} /> Çıkar
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {modal && (
+        <div className="modal-overlay" onClick={e => e.target === e.currentTarget && setModal(false)}>
+          <div className="modal">
+            <div className="modal-title"><Users size={20} color="#6366f1" /> Ekibe Üye Ekle</div>
+            <div className="form-row">
+              <div className="form-group">
+                <label>Ad</label>
+                <input placeholder="Ad" value={form.ad} onChange={e => setForm({ ...form, ad: e.target.value })} />
+              </div>
+              <div className="form-group">
+                <label>Soyad</label>
+                <input placeholder="Soyad" value={form.soyad} onChange={e => setForm({ ...form, soyad: e.target.value })} />
+              </div>
+            </div>
+            <div className="form-group">
+              <label>E-posta</label>
+              <input type="email" placeholder="ornek@email.com" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
+            </div>
+            <div className="form-group">
+              <label>Telefon</label>
+              <input placeholder="0532 123 4567" value={form.telefon} onChange={e => setForm({ ...form, telefon: e.target.value })} />
+            </div>
+            <div className="form-row">
+              <div className="form-group">
+                <label>Rol</label>
+                <select value={form.rol} onChange={e => setForm({ ...form, rol: e.target.value })}>
+                  <option>Proje Yöneticisi</option>
+                  <option>Ekip Üyesi</option>
+                  <option>Danışman</option>
+                </select>
+              </div>
+              <div className="form-group">
+                <label>Departman</label>
+                <input placeholder="örn: Pazarlama" value={form.departman} onChange={e => setForm({ ...form, departman: e.target.value })} />
+              </div>
+            </div>
+            <div className="modal-footer">
+              <button className="btn btn-ghost" onClick={() => setModal(false)}>İptal</button>
+              <button className="btn btn-primary" onClick={handleCreate} disabled={!form.ad || !form.soyad}>Ekle</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+
+================================================================================
+DOSYA: backend/CafeProject.API/appsettings.json
+================================================================================
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "ConnectionStrings": {
+    "PostgreSql": "Host=localhost;Port=5432;Database=CafeDb;Username=jarvis;Password=changeme;Include Error Detail=true"
+  }
+}
+
+
+
+================================================================================
+DOSYA: backend/CafeProject.API/appsettings.Development.json
+================================================================================
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  }
+}
+
+
+
+================================================================================
+DOSYA: backend/CafeProject.API/Program.cs
+================================================================================
+using CafeProject.Business.Services;
+using CafeProject.Core.Interfaces;
+using CafeProject.DataAccess.Context;
+using CafeProject.DataAccess.Repositories;
+using Microsoft.EntityFrameworkCore;
+
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+var builder = WebApplication.CreateBuilder(args);
+
+// CORS - React frontend için
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowReact", policy =>
+    {
+        policy.WithOrigins("http://localhost:5173", "http://localhost:5174", "http://localhost:5175", "http://localhost:5176", "http://localhost:3000")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+
+// PostgreSQL Veritabanı Kaydı
+builder.Services.AddDbContext<CafeDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("PostgreSql")));
+
+// Repository'ler
+builder.Services.AddScoped<IProjeRepository, ProjeRepository>();
+builder.Services.AddScoped<IGorevRepository, GorevRepository>();
+builder.Services.AddScoped<IEkipUyesiRepository, EkipUyesiRepository>();
+builder.Services.AddScoped<IButceKalemiRepository, ButceKalemiRepository>();
+builder.Services.AddScoped<IMilestoneRepository, MilestoneRepository>();
+
+// Servisler
+builder.Services.AddScoped<IProjeService, ProjeService>();
+builder.Services.AddScoped<IGorevService, GorevService>();
+builder.Services.AddScoped<IEkipUyesiService, EkipUyesiService>();
+builder.Services.AddScoped<IButceKalemiService, ButceKalemiService>();
+builder.Services.AddScoped<IMilestoneService, MilestoneService>();
+
+builder.Services.AddControllers()
+    .AddJsonOptions(opt =>
+    {
+        opt.JsonSerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
+    });
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(c =>
+{
+    c.SwaggerDoc("v1", new() { Title = "☕ Kafe Proje Yönetim API", Version = "v1" });
+});
+
+var app = builder.Build();
+
+// Database Ensure Created (Otomatik veritabanı oluşturma ve seed verisi)
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<CafeDbContext>();
+    await dbContext.Database.EnsureCreatedAsync();
+}
+
+app.UseSwagger();
+app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "Kafe Proje API v1"));
+
+app.UseCors("AllowReact");
+app.UseAuthorization();
+app.MapControllers();
+
+app.Run();
+
+
+
+================================================================================
+DOSYA: backend/CafeProject.API/Controllers/ProjeController.cs
+================================================================================
+using CafeProject.Core.Interfaces;
+using CafeProject.Entities.Concrete;
+using Microsoft.AspNetCore.Mvc;
+
+namespace CafeProject.API.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class ProjeController : ControllerBase
+    {
+        private readonly IProjeService _service;
+
+        public ProjeController(IProjeService service) => _service = service;
+
+        [HttpGet]
+        public async Task<IActionResult> GetAll() => Ok(await _service.GetAllAsync());
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            var proje = await _service.GetWithDetailsAsync(id);
+            return proje == null ? NotFound() : Ok(proje);
+        }
+
+        [HttpGet("dashboard")]
+        public async Task<IActionResult> GetDashboard() => Ok(await _service.GetDashboardStatsAsync());
+
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] Proje proje)
+        {
+            var result = await _service.CreateAsync(proje);
+            return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(int id, [FromBody] Proje proje)
+        {
+            var result = await _service.UpdateAsync(id, proje);
+            return result == null ? NotFound() : Ok(result);
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var result = await _service.DeleteAsync(id);
+            return result ? NoContent() : NotFound();
+        }
+    }
+}
+
+
+
+================================================================================
+DOSYA: backend/CafeProject.API/Controllers/OtherControllers.cs
+================================================================================
+using CafeProject.Core.Interfaces;
+using CafeProject.Entities.Concrete;
+using Microsoft.AspNetCore.Mvc;
+
+namespace CafeProject.API.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class GorevController : ControllerBase
+    {
+        private readonly IGorevService _service;
+        public GorevController(IGorevService service) => _service = service;
+
+        [HttpGet("proje/{projeId}")]
+        public async Task<IActionResult> GetByProje(int projeId) => Ok(await _service.GetByProjeIdAsync(projeId));
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            var result = await _service.GetByIdAsync(id);
+            return result == null ? NotFound() : Ok(result);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] Gorev gorev)
+        {
+            var result = await _service.CreateAsync(gorev);
+            return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(int id, [FromBody] Gorev gorev)
+        {
+            var result = await _service.UpdateAsync(id, gorev);
+            return result == null ? NotFound() : Ok(result);
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var result = await _service.DeleteAsync(id);
+            return result ? NoContent() : NotFound();
+        }
+    }
+
+    [ApiController]
+    [Route("api/[controller]")]
+    public class EkipUyesiController : ControllerBase
+    {
+        private readonly IEkipUyesiService _service;
+        public EkipUyesiController(IEkipUyesiService service) => _service = service;
+
+        [HttpGet("proje/{projeId}")]
+        public async Task<IActionResult> GetByProje(int projeId) => Ok(await _service.GetByProjeIdAsync(projeId));
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            var result = await _service.GetByIdAsync(id);
+            return result == null ? NotFound() : Ok(result);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] EkipUyesi ekipUyesi)
+        {
+            var result = await _service.CreateAsync(ekipUyesi);
+            return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(int id, [FromBody] EkipUyesi ekipUyesi)
+        {
+            var result = await _service.UpdateAsync(id, ekipUyesi);
+            return result == null ? NotFound() : Ok(result);
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var result = await _service.DeleteAsync(id);
+            return result ? NoContent() : NotFound();
+        }
+    }
+
+    [ApiController]
+    [Route("api/[controller]")]
+    public class ButceKalemiController : ControllerBase
+    {
+        private readonly IButceKalemiService _service;
+        public ButceKalemiController(IButceKalemiService service) => _service = service;
+
+        [HttpGet("proje/{projeId}")]
+        public async Task<IActionResult> GetByProje(int projeId) => Ok(await _service.GetByProjeIdAsync(projeId));
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            var result = await _service.GetByIdAsync(id);
+            return result == null ? NotFound() : Ok(result);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] ButceKalemi butceKalemi)
+        {
+            var result = await _service.CreateAsync(butceKalemi);
+            return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(int id, [FromBody] ButceKalemi butceKalemi)
+        {
+            var result = await _service.UpdateAsync(id, butceKalemi);
+            return result == null ? NotFound() : Ok(result);
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var result = await _service.DeleteAsync(id);
+            return result ? NoContent() : NotFound();
+        }
+    }
+
+    [ApiController]
+    [Route("api/[controller]")]
+    public class MilestoneController : ControllerBase
+    {
+        private readonly IMilestoneService _service;
+        public MilestoneController(IMilestoneService service) => _service = service;
+
+        [HttpGet("proje/{projeId}")]
+        public async Task<IActionResult> GetByProje(int projeId) => Ok(await _service.GetByProjeIdAsync(projeId));
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            var result = await _service.GetByIdAsync(id);
+            return result == null ? NotFound() : Ok(result);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] Milestone milestone)
+        {
+            var result = await _service.CreateAsync(milestone);
+            return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(int id, [FromBody] Milestone milestone)
+        {
+            var result = await _service.UpdateAsync(id, milestone);
+            return result == null ? NotFound() : Ok(result);
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var result = await _service.DeleteAsync(id);
+            return result ? NoContent() : NotFound();
+        }
+    }
+}
+
+
+
+================================================================================
+DOSYA: backend/CafeProject.Entities/Concrete/EkipUyesi.cs
+================================================================================
+namespace CafeProject.Entities.Concrete
+{
+    public class EkipUyesi
+    {
+        public int Id { get; set; }
+        public int ProjeId { get; set; }
+        public string Ad { get; set; } = string.Empty;
+        public string Soyad { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public string Telefon { get; set; } = string.Empty;
+        public string Rol { get; set; } = "Ekip Üyesi"; // Proje Yöneticisi, Ekip Üyesi, Danışman
+        public string Departman { get; set; } = string.Empty;
+        public DateTime KatilimTarihi { get; set; } = DateTime.Now;
+        public bool AktifMi { get; set; } = true;
+
+        public Proje? Proje { get; set; }
+    }
+}
+
+
+
+================================================================================
+DOSYA: backend/CafeProject.Entities/Concrete/Proje.cs
+================================================================================
+namespace CafeProject.Entities.Concrete
+{
+    public class Proje
+    {
+        public int Id { get; set; }
+        public string Ad { get; set; } = string.Empty;
+        public string Aciklama { get; set; } = string.Empty;
+        public DateTime BaslangicTarihi { get; set; }
+        public DateTime BitisTarihi { get; set; }
+        public string Durum { get; set; } = "Planlandı"; // Planlandı, Devam Ediyor, Tamamlandı, Gecikmiş
+        public int TamamlanmaYuzdesi { get; set; }
+        public decimal PlanlananButce { get; set; }
+        public decimal GerceklesenButce { get; set; }
+        public DateTime OlusturmaTarihi { get; set; } = DateTime.Now;
+
+        public List<Gorev> Gorevler { get; set; } = new();
+        public List<EkipUyesi> EkipUyeleri { get; set; } = new();
+        public List<ButceKalemi> ButceKalemleri { get; set; } = new();
+        public List<Milestone> Milestoneler { get; set; } = new();
+    }
+}
+
+
+
+================================================================================
+DOSYA: backend/CafeProject.Entities/Concrete/Milestone.cs
+================================================================================
+namespace CafeProject.Entities.Concrete
+{
+    public class Milestone
+    {
+        public int Id { get; set; }
+        public int ProjeId { get; set; }
+        public string Baslik { get; set; } = string.Empty;
+        public string Aciklama { get; set; } = string.Empty;
+        public DateTime HedefTarih { get; set; }
+        public DateTime? TamamlanmaTarihi { get; set; }
+        public bool Tamamlandi { get; set; } = false;
+        public string Renk { get; set; } = "#6366f1"; // UI renk kodu
+
+        public Proje? Proje { get; set; }
+    }
+}
+
+
+
+================================================================================
+DOSYA: backend/CafeProject.Entities/Concrete/Gorev.cs
+================================================================================
+namespace CafeProject.Entities.Concrete
+{
+    public class Gorev
+    {
+        public int Id { get; set; }
+        public int ProjeId { get; set; }
+        public string Baslik { get; set; } = string.Empty;
+        public string Aciklama { get; set; } = string.Empty;
+        public string Durum { get; set; } = "Yapılacak"; // Yapılacak, Yapılıyor, Yapıldı
+        public string Oncelik { get; set; } = "Orta"; // Düşük, Orta, Yüksek, Kritik
+        public string Kategori { get; set; } = string.Empty; // Ruhsat, Mekan, Ekipman, Personel, Menü, Pazarlama
+        public DateTime? BaslangicTarihi { get; set; }
+        public DateTime? BitisTarihi { get; set; }
+        public int TamamlanmaYuzdesi { get; set; }
+        public string? AtananKisi { get; set; }
+        public DateTime OlusturmaTarihi { get; set; } = DateTime.Now;
+
+        public Proje? Proje { get; set; }
+    }
+}
+
+
+
+================================================================================
+DOSYA: backend/CafeProject.Entities/Concrete/ButceKalemi.cs
+================================================================================
+namespace CafeProject.Entities.Concrete
+{
+    public class ButceKalemi
+    {
+        public int Id { get; set; }
+        public int ProjeId { get; set; }
+        public string Kategori { get; set; } = string.Empty;
+        public string Ad { get; set; } = string.Empty;
+        public string Aciklama { get; set; } = string.Empty;
+        public decimal PlanlananTutar { get; set; }
+        public decimal GerceklesenTutar { get; set; }
+        public DateTime? HarcamaTarihi { get; set; }
+        public string? Tedarikci { get; set; }
+        public string Durum { get; set; } = "Planlandı"; // Planlandı, Onaylandı, Ödendi
+
+        public Proje? Proje { get; set; }
+    }
+}
+
+
+
+================================================================================
+DOSYA: backend/CafeProject.Core/Interfaces/IServices.cs
+================================================================================
+using CafeProject.Entities.Concrete;
+
+namespace CafeProject.Core.Interfaces
+{
+    public interface IProjeService
+    {
+        Task<List<Proje>> GetAllAsync();
+        Task<Proje?> GetByIdAsync(int id);
+        Task<Proje?> GetWithDetailsAsync(int id);
+        Task<Proje> CreateAsync(Proje proje);
+        Task<Proje?> UpdateAsync(int id, Proje proje);
+        Task<bool> DeleteAsync(int id);
+        Task<object> GetDashboardStatsAsync();
+    }
+
+    public interface IGorevService
+    {
+        Task<List<Gorev>> GetByProjeIdAsync(int projeId);
+        Task<Gorev?> GetByIdAsync(int id);
+        Task<Gorev> CreateAsync(Gorev gorev);
+        Task<Gorev?> UpdateAsync(int id, Gorev gorev);
+        Task<bool> DeleteAsync(int id);
+    }
+
+    public interface IEkipUyesiService
+    {
+        Task<List<EkipUyesi>> GetByProjeIdAsync(int projeId);
+        Task<EkipUyesi?> GetByIdAsync(int id);
+        Task<EkipUyesi> CreateAsync(EkipUyesi ekipUyesi);
+        Task<EkipUyesi?> UpdateAsync(int id, EkipUyesi ekipUyesi);
+        Task<bool> DeleteAsync(int id);
+    }
+
+    public interface IButceKalemiService
+    {
+        Task<List<ButceKalemi>> GetByProjeIdAsync(int projeId);
+        Task<ButceKalemi?> GetByIdAsync(int id);
+        Task<ButceKalemi> CreateAsync(ButceKalemi butceKalemi);
+        Task<ButceKalemi?> UpdateAsync(int id, ButceKalemi butceKalemi);
+        Task<bool> DeleteAsync(int id);
+    }
+
+    public interface IMilestoneService
+    {
+        Task<List<Milestone>> GetByProjeIdAsync(int projeId);
+        Task<Milestone?> GetByIdAsync(int id);
+        Task<Milestone> CreateAsync(Milestone milestone);
+        Task<Milestone?> UpdateAsync(int id, Milestone milestone);
+        Task<bool> DeleteAsync(int id);
+    }
+}
+
+
+
+================================================================================
+DOSYA: backend/CafeProject.Core/Interfaces/IRepositories.cs
+================================================================================
+using CafeProject.Entities.Concrete;
+
+namespace CafeProject.Core.Interfaces
+{
+    public interface IProjeRepository : IRepository<Proje>
+    {
+        Task<List<Proje>> GetWithDetailsAsync();
+        Task<Proje?> GetWithDetailsByIdAsync(int id);
+    }
+
+    public interface IGorevRepository : IRepository<Gorev>
+    {
+        Task<List<Gorev>> GetByProjeIdAsync(int projeId);
+    }
+
+    public interface IEkipUyesiRepository : IRepository<EkipUyesi>
+    {
+        Task<List<EkipUyesi>> GetByProjeIdAsync(int projeId);
+    }
+
+    public interface IButceKalemiRepository : IRepository<ButceKalemi>
+    {
+        Task<List<ButceKalemi>> GetByProjeIdAsync(int projeId);
+    }
+
+    public interface IMilestoneRepository : IRepository<Milestone>
+    {
+        Task<List<Milestone>> GetByProjeIdAsync(int projeId);
+    }
+}
+
+
+
+================================================================================
+DOSYA: backend/CafeProject.Core/Interfaces/IRepository.cs
+================================================================================
+namespace CafeProject.Core.Interfaces
+{
+    public interface IRepository<T> where T : class
+    {
+        Task<List<T>> GetAllAsync();
+        Task<T?> GetByIdAsync(int id);
+        Task AddAsync(T entity);
+        Task UpdateAsync(T entity);
+        Task DeleteAsync(int id);
+    }
+}
+
+
+
+================================================================================
+DOSYA: backend/CafeProject.Business/Services/Services.cs
+================================================================================
+using CafeProject.Core.Interfaces;
+using CafeProject.Entities.Concrete;
+
+namespace CafeProject.Business.Services
+{
+    public class ProjeService : IProjeService
+    {
+        private readonly IProjeRepository _projeRepo;
+
+        public ProjeService(IProjeRepository projeRepo)
+        {
+            _projeRepo = projeRepo;
+        }
+
+        public async Task<List<Proje>> GetAllAsync() => await _projeRepo.GetWithDetailsAsync();
+
+        public async Task<Proje?> GetByIdAsync(int id) => await _projeRepo.GetByIdAsync(id);
+
+        public async Task<Proje?> GetWithDetailsAsync(int id) => await _projeRepo.GetWithDetailsByIdAsync(id);
+
+        public async Task<Proje> CreateAsync(Proje proje)
+        {
+            proje.OlusturmaTarihi = DateTime.Now;
+            await _projeRepo.AddAsync(proje);
+            return proje;
+        }
+
+        public async Task<Proje?> UpdateAsync(int id, Proje proje)
+        {
+            var mevcut = await _projeRepo.GetByIdAsync(id);
+            if (mevcut == null) return null;
+
+            mevcut.Ad = proje.Ad;
+            mevcut.Aciklama = proje.Aciklama;
+            mevcut.BaslangicTarihi = proje.BaslangicTarihi;
+            mevcut.BitisTarihi = proje.BitisTarihi;
+            mevcut.Durum = proje.Durum;
+            mevcut.TamamlanmaYuzdesi = proje.TamamlanmaYuzdesi;
+            mevcut.PlanlananButce = proje.PlanlananButce;
+            mevcut.GerceklesenButce = proje.GerceklesenButce;
+
+            await _projeRepo.UpdateAsync(mevcut);
+            return mevcut;
+        }
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            var mevcut = await _projeRepo.GetByIdAsync(id);
+            if (mevcut == null) return false;
+            await _projeRepo.DeleteAsync(id);
+            return true;
+        }
+
+        public async Task<object> GetDashboardStatsAsync()
+        {
+            var projeler = await _projeRepo.GetWithDetailsAsync();
+            return new
+            {
+                ToplamProje = projeler.Count,
+                DevamEden = projeler.Count(p => p.Durum == "Devam Ediyor"),
+                Tamamlanan = projeler.Count(p => p.Durum == "Tamamlandı"),
+                Planlanan = projeler.Count(p => p.Durum == "Planlandı"),
+                Gecikmus = projeler.Count(p => p.Durum == "Gecikmiş"),
+                ToplamGorev = projeler.Sum(p => p.Gorevler.Count),
+                TamamlananGorev = projeler.Sum(p => p.Gorevler.Count(g => g.Durum == "Yapıldı")),
+                ToplamButce = projeler.Sum(p => p.PlanlananButce),
+                GerceklesenButce = projeler.Sum(p => p.GerceklesenButce),
+                OrtalamaTamamlanma = projeler.Any() ? (int)projeler.Average(p => p.TamamlanmaYuzdesi) : 0
+            };
+        }
+    }
+
+    public class GorevService : IGorevService
+    {
+        private readonly IGorevRepository _gorevRepo;
+
+        public GorevService(IGorevRepository gorevRepo)
+        {
+            _gorevRepo = gorevRepo;
+        }
+
+        public async Task<List<Gorev>> GetByProjeIdAsync(int projeId) => await _gorevRepo.GetByProjeIdAsync(projeId);
+        public async Task<Gorev?> GetByIdAsync(int id) => await _gorevRepo.GetByIdAsync(id);
+
+        public async Task<Gorev> CreateAsync(Gorev gorev)
+        {
+            gorev.OlusturmaTarihi = DateTime.Now;
+            await _gorevRepo.AddAsync(gorev);
+            return gorev;
+        }
+
+        public async Task<Gorev?> UpdateAsync(int id, Gorev gorev)
+        {
+            var mevcut = await _gorevRepo.GetByIdAsync(id);
+            if (mevcut == null) return null;
+
+            mevcut.Baslik = gorev.Baslik;
+            mevcut.Aciklama = gorev.Aciklama;
+            mevcut.Durum = gorev.Durum;
+            mevcut.Oncelik = gorev.Oncelik;
+            mevcut.Kategori = gorev.Kategori;
+            mevcut.BaslangicTarihi = gorev.BaslangicTarihi;
+            mevcut.BitisTarihi = gorev.BitisTarihi;
+            mevcut.TamamlanmaYuzdesi = gorev.TamamlanmaYuzdesi;
+            mevcut.AtananKisi = gorev.AtananKisi;
+
+            await _gorevRepo.UpdateAsync(mevcut);
+            return mevcut;
+        }
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            var mevcut = await _gorevRepo.GetByIdAsync(id);
+            if (mevcut == null) return false;
+            await _gorevRepo.DeleteAsync(id);
+            return true;
+        }
+    }
+
+    public class EkipUyesiService : IEkipUyesiService
+    {
+        private readonly IEkipUyesiRepository _ekipRepo;
+
+        public EkipUyesiService(IEkipUyesiRepository ekipRepo)
+        {
+            _ekipRepo = ekipRepo;
+        }
+
+        public async Task<List<EkipUyesi>> GetByProjeIdAsync(int projeId) => await _ekipRepo.GetByProjeIdAsync(projeId);
+        public async Task<EkipUyesi?> GetByIdAsync(int id) => await _ekipRepo.GetByIdAsync(id);
+
+        public async Task<EkipUyesi> CreateAsync(EkipUyesi ekipUyesi)
+        {
+            ekipUyesi.KatilimTarihi = DateTime.Now;
+            await _ekipRepo.AddAsync(ekipUyesi);
+            return ekipUyesi;
+        }
+
+        public async Task<EkipUyesi?> UpdateAsync(int id, EkipUyesi ekipUyesi)
+        {
+            var mevcut = await _ekipRepo.GetByIdAsync(id);
+            if (mevcut == null) return null;
+
+            mevcut.Ad = ekipUyesi.Ad;
+            mevcut.Soyad = ekipUyesi.Soyad;
+            mevcut.Email = ekipUyesi.Email;
+            mevcut.Telefon = ekipUyesi.Telefon;
+            mevcut.Rol = ekipUyesi.Rol;
+            mevcut.Departman = ekipUyesi.Departman;
+            mevcut.AktifMi = ekipUyesi.AktifMi;
+
+            await _ekipRepo.UpdateAsync(mevcut);
+            return mevcut;
+        }
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            var mevcut = await _ekipRepo.GetByIdAsync(id);
+            if (mevcut == null) return false;
+            await _ekipRepo.DeleteAsync(id);
+            return true;
+        }
+    }
+
+    public class ButceKalemiService : IButceKalemiService
+    {
+        private readonly IButceKalemiRepository _butceRepo;
+
+        public ButceKalemiService(IButceKalemiRepository butceRepo)
+        {
+            _butceRepo = butceRepo;
+        }
+
+        public async Task<List<ButceKalemi>> GetByProjeIdAsync(int projeId) => await _butceRepo.GetByProjeIdAsync(projeId);
+        public async Task<ButceKalemi?> GetByIdAsync(int id) => await _butceRepo.GetByIdAsync(id);
+
+        public async Task<ButceKalemi> CreateAsync(ButceKalemi butceKalemi)
+        {
+            await _butceRepo.AddAsync(butceKalemi);
+            return butceKalemi;
+        }
+
+        public async Task<ButceKalemi?> UpdateAsync(int id, ButceKalemi butceKalemi)
+        {
+            var mevcut = await _butceRepo.GetByIdAsync(id);
+            if (mevcut == null) return null;
+
+            mevcut.Kategori = butceKalemi.Kategori;
+            mevcut.Ad = butceKalemi.Ad;
+            mevcut.Aciklama = butceKalemi.Aciklama;
+            mevcut.PlanlananTutar = butceKalemi.PlanlananTutar;
+            mevcut.GerceklesenTutar = butceKalemi.GerceklesenTutar;
+            mevcut.HarcamaTarihi = butceKalemi.HarcamaTarihi;
+            mevcut.Tedarikci = butceKalemi.Tedarikci;
+            mevcut.Durum = butceKalemi.Durum;
+
+            await _butceRepo.UpdateAsync(mevcut);
+            return mevcut;
+        }
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            var mevcut = await _butceRepo.GetByIdAsync(id);
+            if (mevcut == null) return false;
+            await _butceRepo.DeleteAsync(id);
+            return true;
+        }
+    }
+
+    public class MilestoneService : IMilestoneService
+    {
+        private readonly IMilestoneRepository _milestoneRepo;
+
+        public MilestoneService(IMilestoneRepository milestoneRepo)
+        {
+            _milestoneRepo = milestoneRepo;
+        }
+
+        public async Task<List<Milestone>> GetByProjeIdAsync(int projeId) => await _milestoneRepo.GetByProjeIdAsync(projeId);
+        public async Task<Milestone?> GetByIdAsync(int id) => await _milestoneRepo.GetByIdAsync(id);
+
+        public async Task<Milestone> CreateAsync(Milestone milestone)
+        {
+            await _milestoneRepo.AddAsync(milestone);
+            return milestone;
+        }
+
+        public async Task<Milestone?> UpdateAsync(int id, Milestone milestone)
+        {
+            var mevcut = await _milestoneRepo.GetByIdAsync(id);
+            if (mevcut == null) return null;
+
+            mevcut.Baslik = milestone.Baslik;
+            mevcut.Aciklama = milestone.Aciklama;
+            mevcut.HedefTarih = milestone.HedefTarih;
+            mevcut.TamamlanmaTarihi = milestone.TamamlanmaTarihi;
+            mevcut.Tamamlandi = milestone.Tamamlandi;
+            mevcut.Renk = milestone.Renk;
+
+            await _milestoneRepo.UpdateAsync(mevcut);
+            return mevcut;
+        }
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            var mevcut = await _milestoneRepo.GetByIdAsync(id);
+            if (mevcut == null) return false;
+            await _milestoneRepo.DeleteAsync(id);
+            return true;
+        }
+    }
+}
+
+
+
+================================================================================
+DOSYA: backend/CafeProject.DataAccess/Context/MongoDbContext.cs
+================================================================================
+using CafeProject.Entities.Concrete;
+using Microsoft.Extensions.Configuration;
+using MongoDB.Driver;
+
+namespace CafeProject.DataAccess.Context
+{
+    public class MongoDbContext
+    {
+        private readonly IMongoDatabase _database;
+
+        public MongoDbContext(IConfiguration configuration)
+        {
+            var connectionString = configuration.GetConnectionString("MongoDb") ?? "mongodb://localhost:27017";
+            var databaseName = configuration.GetConnectionString("DatabaseName") ?? "CafeDb";
+
+            var client = new MongoClient(connectionString);
+            _database = client.GetDatabase(databaseName);
+
+            SeedData();
+        }
+
+        public IMongoCollection<Proje> Projeler => _database.GetCollection<Proje>("Projeler");
+        public IMongoCollection<Gorev> Gorevler => _database.GetCollection<Gorev>("Gorevler");
+        public IMongoCollection<EkipUyesi> EkipUyeleri => _database.GetCollection<EkipUyesi>("EkipUyeleri");
+        public IMongoCollection<ButceKalemi> ButceKalemleri => _database.GetCollection<ButceKalemi>("ButceKalemleri");
+        public IMongoCollection<Milestone> Milestoneler => _database.GetCollection<Milestone>("Milestoneler");
+
+        private void SeedData()
+        {
+            if (Projeler.CountDocuments(FilterDefinition<Proje>.Empty) == 0)
+            {
+                var proje1 = new Proje
+                {
+                    Id = 1,
+                    Ad = "İstanbul Kafe Açılışı - Beşiktaş",
+                    Aciklama = "Beşiktaş merkezdeki yeni kafe şubemizin açılış projesi. Tam kapsamlı kurulum, ruhsat ve pazarlama süreci.",
+                    BaslangicTarihi = new DateTime(2024, 1, 1),
+                    BitisTarihi = new DateTime(2024, 6, 30),
+                    Durum = "Devam Ediyor",
+                    TamamlanmaYuzdesi = 65,
+                    PlanlananButce = 615000,
+                    GerceklesenButce = 399000,
+                    OlusturmaTarihi = new DateTime(2024, 1, 1)
+                };
+
+                var proje2 = new Proje
+                {
+                    Id = 2,
+                    Ad = "Kadıköy Şube - Genişleme Projesi",
+                    Aciklama = "Kadıköy'deki ikinci şubemizin açılış ve genişleme planlaması.",
+                    BaslangicTarihi = new DateTime(2024, 4, 1),
+                    BitisTarihi = new DateTime(2024, 10, 31),
+                    Durum = "Planlandı",
+                    TamamlanmaYuzdesi = 10,
+                    PlanlananButce = 480000,
+                    GerceklesenButce = 45000,
+                    OlusturmaTarihi = new DateTime(2024, 3, 15)
+                };
+
+                Projeler.InsertMany(new[] { proje1, proje2 });
+
+                // Seed Gorevler
+                var gorevler = new List<Gorev>
+                {
+                    new Gorev { Id = 1, ProjeId = 1, Baslik = "İşyeri Açma Ruhsatı Alımı", Aciklama = "Belediyeden işyeri açma ve çalışma ruhsatı alınması", Durum = "Yapıldı", Oncelik = "Kritik", Kategori = "Ruhsat & Yasal", BaslangicTarihi = new DateTime(2024, 1, 5), BitisTarihi = new DateTime(2024, 2, 15), TamamlanmaYuzdesi = 100, AtananKisi = "Ahmet Yılmaz", OlusturmaTarihi = new DateTime(2024, 1, 5) },
+                    new Gorev { Id = 2, ProjeId = 1, Baslik = "Gıda Güvenliği Sertifikası", Aciklama = "Tarım ve Orman Bakanlığı gıda güvenliği belgesi", Durum = "Yapıldı", Oncelik = "Kritik", Kategori = "Ruhsat & Yasal", BaslangicTarihi = new DateTime(2024, 1, 10), BitisTarihi = new DateTime(2024, 2, 28), TamamlanmaYuzdesi = 100, AtananKisi = "Ahmet Yılmaz", OlusturmaTarihi = new DateTime(2024, 1, 5) },
+                    new Gorev { Id = 3, ProjeId = 1, Baslik = "SGK İşyeri Tescili", Aciklama = "Sosyal Güvenlik Kurumu'na işyeri kaydı ve tescil işlemleri", Durum = "Yapıldı", Oncelik = "Yüksek", Kategori = "Ruhsat & Yasal", BaslangicTarihi = new DateTime(2024, 2, 1), BitisTarihi = new DateTime(2024, 2, 20), TamamlanmaYuzdesi = 100, AtananKisi = "Ahmet Yılmaz", OlusturmaTarihi = new DateTime(2024, 1, 5) },
+                    new Gorev { Id = 4, ProjeId = 1, Baslik = "Kira Sözleşmesi İmzalama", Aciklama = "Beşiktaş mekan kira sözleşmesinin hukuki incelemesi ve imzalanması", Durum = "Yapıldı", Oncelik = "Kritik", Kategori = "Mekan", BaslangicTarihi = new DateTime(2024, 1, 3), BitisTarihi = new DateTime(2024, 1, 15), TamamlanmaYuzdesi = 100, AtananKisi = "Fatma Kaya", OlusturmaTarihi = new DateTime(2024, 1, 1) },
+                    new Gorev { Id = 5, ProjeId = 1, Baslik = "İç Mekan Tadilat ve Dekorasyon", Aciklama = "Kafe iç mekanının tefriş, boya ve dekorasyon çalışmaları", Durum = "Yapıldı", Oncelik = "Yüksek", Kategori = "Mekan", BaslangicTarihi = new DateTime(2024, 2, 1), BitisTarihi = new DateTime(2024, 4, 15), TamamlanmaYuzdesi = 100, AtananKisi = "Mehmet Demir", OlusturmaTarihi = new DateTime(2024, 1, 10) },
+                    new Gorev { Id = 6, ProjeId = 1, Baslik = "Tabela ve Dış Cephe Tasarımı", Aciklama = "Marka kimliğine uygun tabela ve dış cephe tasarımı", Durum = "Yapıldı", Oncelik = "Orta", Kategori = "Mekan", BaslangicTarihi = new DateTime(2024, 3, 15), BitisTarihi = new DateTime(2024, 4, 30), TamamlanmaYuzdesi = 100, AtananKisi = "Zeynep Arslan", OlusturmaTarihi = new DateTime(2024, 3, 1) },
+                    new Gorev { Id = 7, ProjeId = 1, Baslik = "Espresso Makinesi Alımı", Aciklama = "La Marzocco GB5 espresso makinesi satın alımı ve montajı", Durum = "Yapıldı", Oncelik = "Kritik", Kategori = "Ekipman", BaslangicTarihi = new DateTime(2024, 3, 1), BitisTarihi = new DateTime(2024, 4, 10), TamamlanmaYuzdesi = 100, AtananKisi = "Mehmet Demir", OlusturmaTarihi = new DateTime(2024, 2, 15) },
+                    new Gorev { Id = 8, ProjeId = 1, Baslik = "Mutfak Ekipmanları Temini", Aciklama = "Buzdolabı, fırın, mixer ve diğer mutfak ekipmanları alımı", Durum = "Yapıldı", Oncelik = "Yüksek", Kategori = "Ekipman", BaslangicTarihi = new DateTime(2024, 3, 5), BitisTarihi = new DateTime(2024, 4, 20), TamamlanmaYuzdesi = 100, AtananKisi = "Mehmet Demir", OlusturmaTarihi = new DateTime(2024, 2, 20) },
+                    new Gorev { Id = 9, ProjeId = 1, Baslik = "Barista İşe Alım ve Eğitim", Aciklama = "Deneyimli 2 barista işe alımı ve ürün eğitimi", Durum = "Yapıldı", Oncelik = "Yüksek", Kategori = "Personel", BaslangicTarihi = new DateTime(2024, 4, 1), BitisTarihi = new DateTime(2024, 5, 15), TamamlanmaYuzdesi = 100, AtananKisi = "Fatma Kaya", OlusturmaTarihi = new DateTime(2024, 3, 20) },
+                    new Gorev { Id = 10, ProjeId = 1, Baslik = "Garson ve Kasiyer İşe Alımı", Aciklama = "3 garson ve 1 kasiyer işe alımı", Durum = "Yapıldı", Oncelik = "Yüksek", Kategori = "Personel", BaslangicTarihi = new DateTime(2024, 4, 15), BitisTarihi = new DateTime(2024, 5, 20), TamamlanmaYuzdesi = 100, AtananKisi = "Fatma Kaya", OlusturmaTarihi = new DateTime(2024, 4, 1) },
+                    new Gorev { Id = 11, ProjeId = 1, Baslik = "Menü Tasarımı ve Fiyatlandırma", Aciklama = "Kafe menüsünün oluşturulması, fiyat analizi ve baskısı", Durum = "Yapılıyor", Oncelik = "Yüksek", Kategori = "Menü", BaslangicTarihi = new DateTime(2024, 4, 20), BitisTarihi = new DateTime(2024, 5, 31), TamamlanmaYuzdesi = 70, AtananKisi = "Zeynep Arslan", OlusturmaTarihi = new DateTime(2024, 4, 10) },
+                    new Gorev { Id = 12, ProjeId = 1, Baslik = "Tedarikçi Sözleşmeleri", Aciklama = "Kahve çekirdeği, süt ve diğer hammadde tedarikçileri ile sözleşme", Durum = "Yapılıyor", Oncelik = "Yüksek", Kategori = "Menü", BaslangicTarihi = new DateTime(2024, 5, 1), BitisTarihi = new DateTime(2024, 5, 25), TamamlanmaYuzdesi = 60, AtananKisi = "Ahmet Yılmaz", OlusturmaTarihi = new DateTime(2024, 4, 25) },
+                    new Gorev { Id = 13, ProjeId = 1, Baslik = "Instagram ve Sosyal Medya Hesapları", Aciklama = "Marka sosyal medya hesaplarının oluşturulması ve içerik planı", Durum = "Yapılıyor", Oncelik = "Orta", Kategori = "Pazarlama", BaslangicTarihi = new DateTime(2024, 5, 1), BitisTarihi = new DateTime(2024, 5, 30), TamamlanmaYuzdesi = 80, AtananKisi = "Zeynep Arslan", OlusturmaTarihi = new DateTime(2024, 4, 28) },
+                    new Gorev { Id = 14, ProjeId = 1, Baslik = "Açılış Lansman Etkinliği", Aciklama = "Davetli açılış günü organizasyonu ve medya duyurusu", Durum = "Yapılacak", Oncelik = "Yüksek", Kategori = "Pazarlama", BaslangicTarihi = new DateTime(2024, 6, 20), BitisTarihi = new DateTime(2024, 6, 30), TamamlanmaYuzdesi = 0, AtananKisi = "Zeynep Arslan", OlusturmaTarihi = new DateTime(2024, 5, 1) },
+                    new Gorev { Id = 15, ProjeId = 1, Baslik = "Yazarkasa ve POS Sistemi", Aciklama = "Mali mühür ve POS cihazı kurulumu", Durum = "Yapılacak", Oncelik = "Kritik", Kategori = "Ruhsat & Yasal", BaslangicTarihi = new DateTime(2024, 6, 1), BitisTarihi = new DateTime(2024, 6, 15), TamamlanmaYuzdesi = 0, AtananKisi = "Ahmet Yılmaz", OlusturmaTarihi = new DateTime(2024, 5, 15) }
+                };
+                Gorevler.InsertMany(gorevler);
+
+                // Seed EkipUyeleri
+                var ekipUyeleri = new List<EkipUyesi>
+                {
+                    new EkipUyesi { Id = 1, ProjeId = 1, Ad = "Ahmet", Soyad = "Yılmaz", Email = "ahmet.yilmaz@kafe.com", Telefon = "0532 111 2233", Rol = "Proje Yöneticisi", Departman = "Yönetim", KatilimTarihi = new DateTime(2024, 1, 1), AktifMi = true },
+                    new EkipUyesi { Id = 2, ProjeId = 1, Ad = "Fatma", Soyad = "Kaya", Email = "fatma.kaya@kafe.com", Telefon = "0533 222 3344", Rol = "Ekip Üyesi", Departman = "İnsan Kaynakları", KatilimTarihi = new DateTime(2024, 1, 5), AktifMi = true },
+                    new EkipUyesi { Id = 3, ProjeId = 1, Ad = "Mehmet", Soyad = "Demir", Email = "mehmet.demir@kafe.com", Telefon = "0535 333 4455", Rol = "Ekip Üyesi", Departman = "Teknik Operasyon", KatilimTarihi = new DateTime(2024, 1, 10), AktifMi = true },
+                    new EkipUyesi { Id = 4, ProjeId = 1, Ad = "Zeynep", Soyad = "Arslan", Email = "zeynep.arslan@kafe.com", Telefon = "0536 444 5566", Rol = "Ekip Üyesi", Departman = "Pazarlama & Tasarım", KatilimTarihi = new DateTime(2024, 1, 15), AktifMi = true },
+                    new EkipUyesi { Id = 5, ProjeId = 1, Ad = "Dr. Kemal", Soyad = "Şahin", Email = "kemal.sahin@hukuk.com", Telefon = "0212 555 6677", Rol = "Danışman", Departman = "Hukuk", KatilimTarihi = new DateTime(2024, 1, 3), AktifMi = true }
+                };
+                EkipUyeleri.InsertMany(ekipUyeleri);
+
+                // Seed ButceKalemleri
+                var butceKalemleri = new List<ButceKalemi>
+                {
+                    new ButceKalemi { Id = 1, ProjeId = 1, Kategori = "Kira", Ad = "Beşiktaş Mekan Kira Bedeli (6 Ay)", Aciklama = "Aylık 30.000 ₺ x 6 ay = 180.000 ₺", PlanlananTutar = 180000, GerceklesenTutar = 180000, HarcamaTarihi = new DateTime(2024, 1, 15), Tedarikci = "Bircan Emlak", Durum = "Ödendi" },
+                    new ButceKalemi { Id = 2, ProjeId = 1, Kategori = "Tadilat & Dekorasyon", Ad = "İç Mekan Tadilat ve Dizayn", Aciklama = "Boya, kaplama, aydınlatma ve mobilya dahil", PlanlananTutar = 150000, GerceklesenTutar = 165000, HarcamaTarihi = new DateTime(2024, 4, 15), Tedarikci = "Dekor İç Mimarlık A.Ş.", Durum = "Ödendi" },
+                    new ButceKalemi { Id = 3, ProjeId = 1, Kategori = "Ekipman", Ad = "Espresso Makinesi - La Marzocco GB5", Aciklama = "Profesyonel 2 gruplu espresso makinesi + öğütücü", PlanlananTutar = 75000, GerceklesenTutar = 72000, HarcamaTarihi = new DateTime(2024, 4, 10), Tedarikci = "Kahve Dünyası Ekipman", Durum = "Ödendi" },
+                    new ButceKalemi { Id = 4, ProjeId = 1, Kategori = "Ekipman", Ad = "Mutfak Ekipmanları", Aciklama = "Endüstriyel buzdolabı, fırın, mikser seti", PlanlananTutar = 45000, GerceklesenTutar = 26000, HarcamaTarihi = new DateTime(2024, 4, 20), Tedarikci = "Endüstriyel Mutfak A.Ş.", Durum = "Ödendi" },
+                    new ButceKalemi { Id = 5, ProjeId = 1, Kategori = "Personel", Ad = "Personel Maaşları (3 Ay)", Aciklama = "2 barista + 3 garson + 1 kasiyer maaş ödemeleri", PlanlananTutar = 90000, GerceklesenTutar = 85000, HarcamaTarihi = null, Tedarikci = null, Durum = "Onaylandı" },
+                    new ButceKalemi { Id = 6, ProjeId = 1, Kategori = "Hammadde & Stok", Ad = "İlk Stok Alımı", Aciklama = "Kahve çekirdeği, süt, şeker, bardak ve ambalaj malzemeleri", PlanlananTutar = 40000, GerceklesenTutar = 38000, HarcamaTarihi = new DateTime(2024, 5, 20), Tedarikci = "Kolombiya Kahve İthalat", Durum = "Ödendi" },
+                    new ButceKalemi { Id = 7, ProjeId = 1, Kategori = "Pazarlama", Ad = "Sosyal Medya ve Açılış Kampanyası", Aciklama = "Instagram reklamları, açılış broşürleri ve hediye çekilişi", PlanlananTutar = 20000, GerceklesenTutar = 15000, HarcamaTarihi = null, Tedarikci = "Dijital Ajans Pro", Durum = "Onaylandı" },
+                    new ButceKalemi { Id = 8, ProjeId = 1, Kategori = "Lisans & Ruhsat", Ad = "Yasal Ruhsat ve Sertifikalar", Aciklama = "İşyeri açma ruhsatı, gıda sertifikası, yazarkasa, noter masrafları", PlanlananTutar = 15000, GerceklesenTutar = 18000, HarcamaTarihi = new DateTime(2024, 3, 1), Tedarikci = null, Durum = "Ödendi" }
+                };
+                ButceKalemleri.InsertMany(butceKalemleri);
+
+                // Seed Milestoneler
+                var milestoneler = new List<Milestone>
+                {
+                    new Milestone { Id = 1, ProjeId = 1, Baslik = "Ruhsat & Lisans Tamamlandı", Aciklama = "Tüm yasal izin ve sertifikaların alınması", HedefTarih = new DateTime(2024, 2, 28), TamamlanmaTarihi = new DateTime(2024, 2, 25), Tamamlandi = true, Renk = "#10b981" },
+                    new Milestone { Id = 2, ProjeId = 1, Baslik = "Mekan Hazır", Aciklama = "Tadilat, dekorasyon ve tabela tamamlandı", HedefTarih = new DateTime(2024, 4, 30), TamamlanmaTarihi = new DateTime(2024, 4, 28), Tamamlandi = true, Renk = "#10b981" },
+                    new Milestone { Id = 3, ProjeId = 1, Baslik = "Ekipman Kurulumu Bitti", Aciklama = "Tüm ekipmanlar kuruldu ve test edildi", HedefTarih = new DateTime(2024, 5, 15), TamamlanmaTarihi = new DateTime(2024, 5, 10), Tamamlandi = true, Renk = "#10b981" },
+                    new Milestone { Id = 4, ProjeId = 1, Baslik = "Personel Eğitimi Tamamlandı", Aciklama = "Tüm personel işe alındı ve eğitildi", HedefTarih = new DateTime(2024, 5, 31), TamamlanmaTarihi = null, Tamamlandi = false, Renk = "#f59e0b" },
+                    new Milestone { Id = 5, ProjeId = 1, Baslik = "Deneme İşletmesi", Aciklama = "Davetli misafirlerle 1 haftalık deneme işletmesi", HedefTarih = new DateTime(2024, 6, 15), TamamlanmaTarihi = null, Tamamlandi = false, Renk = "#6366f1" },
+                    new Milestone { Id = 6, ProjeId = 1, Baslik = "GRAND OPENING 🎉", Aciklama = "Resmi açılış töreni ve genel hizmet başlangıcı", HedefTarih = new DateTime(2024, 6, 30), TamamlanmaTarihi = null, Tamamlandi = false, Renk = "#ef4444" }
+                };
+                Milestoneler.InsertMany(milestoneler);
+            }
+        }
+    }
+}
+
+
+
+================================================================================
+DOSYA: backend/CafeProject.DataAccess/Context/CafeDbContext.cs
+================================================================================
+using CafeProject.Entities.Concrete;
+using Microsoft.EntityFrameworkCore;
+
+namespace CafeProject.DataAccess.Context
+{
+    public class CafeDbContext : DbContext
+    {
+        public CafeDbContext(DbContextOptions<CafeDbContext> options) : base(options) { }
+
+        public DbSet<Proje> Projeler { get; set; }
+        public DbSet<Gorev> Gorevler { get; set; }
+        public DbSet<EkipUyesi> EkipUyeleri { get; set; }
+        public DbSet<ButceKalemi> ButceKalemleri { get; set; }
+        public DbSet<Milestone> Milestoneler { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            // Seed Data - Kafe Açma Projesi
+            var proje1 = new Proje
+            {
+                Id = 1,
+                Ad = "İstanbul Kafe Açılışı - Beşiktaş",
+                Aciklama = "Beşiktaş merkezdeki yeni kafe şubemizin açılış projesi. Tam kapsamlı kurulum, ruhsat ve pazarlama süreci.",
+                BaslangicTarihi = new DateTime(2024, 1, 1),
+                BitisTarihi = new DateTime(2024, 6, 30),
+                Durum = "Devam Ediyor",
+                TamamlanmaYuzdesi = 65,
+                PlanlananButce = 615000,
+                GerceklesenButce = 399000,
+                OlusturmaTarihi = new DateTime(2024, 1, 1)
+            };
+
+            var proje2 = new Proje
+            {
+                Id = 2,
+                Ad = "Kadıköy Şube - Genişleme Projesi",
+                Aciklama = "Kadıköy'deki ikinci şubemizin açılış ve genişleme planlaması.",
+                BaslangicTarihi = new DateTime(2024, 4, 1),
+                BitisTarihi = new DateTime(2024, 10, 31),
+                Durum = "Planlandı",
+                TamamlanmaYuzdesi = 10,
+                PlanlananButce = 480000,
+                GerceklesenButce = 45000,
+                OlusturmaTarihi = new DateTime(2024, 3, 15)
+            };
+
+            modelBuilder.Entity<Proje>().HasData(proje1, proje2);
+
+            // Gorevler Seed Data
+            modelBuilder.Entity<Gorev>().HasData(
+                new Gorev { Id = 1, ProjeId = 1, Baslik = "İşyeri Açma Ruhsatı Alımı", Aciklama = "Belediyeden işyeri açma ve çalışma ruhsatı alınması", Durum = "Yapıldı", Oncelik = "Kritik", Kategori = "Ruhsat & Yasal", BaslangicTarihi = new DateTime(2024, 1, 5), BitisTarihi = new DateTime(2024, 2, 15), TamamlanmaYuzdesi = 100, AtananKisi = "Ahmet Yılmaz", OlusturmaTarihi = new DateTime(2024, 1, 5) },
+                new Gorev { Id = 2, ProjeId = 1, Baslik = "Gıda Güvenliği Sertifikası", Aciklama = "Tarım ve Orman Bakanlığı gıda güvenliği belgesi", Durum = "Yapıldı", Oncelik = "Kritik", Kategori = "Ruhsat & Yasal", BaslangicTarihi = new DateTime(2024, 1, 10), BitisTarihi = new DateTime(2024, 2, 28), TamamlanmaYuzdesi = 100, AtananKisi = "Ahmet Yılmaz", OlusturmaTarihi = new DateTime(2024, 1, 5) },
+                new Gorev { Id = 3, ProjeId = 1, Baslik = "SGK İşyeri Tescili", Aciklama = "Sosyal Güvenlik Kurumu'na işyeri kaydı ve tescil işlemleri", Durum = "Yapıldı", Oncelik = "Yüksek", Kategori = "Ruhsat & Yasal", BaslangicTarihi = new DateTime(2024, 2, 1), BitisTarihi = new DateTime(2024, 2, 20), TamamlanmaYuzdesi = 100, AtananKisi = "Ahmet Yılmaz", OlusturmaTarihi = new DateTime(2024, 1, 5) },
+                new Gorev { Id = 4, ProjeId = 1, Baslik = "Kira Sözleşmesi İmzalama", Aciklama = "Beşiktaş mekan kira sözleşmesinin hukuki incelemesi ve imzalanması", Durum = "Yapıldı", Oncelik = "Kritik", Kategori = "Mekan", BaslangicTarihi = new DateTime(2024, 1, 3), BitisTarihi = new DateTime(2024, 1, 15), TamamlanmaYuzdesi = 100, AtananKisi = "Fatma Kaya", OlusturmaTarihi = new DateTime(2024, 1, 1) },
+                new Gorev { Id = 5, ProjeId = 1, Baslik = "İç Mekan Tadilat ve Dekorasyon", Aciklama = "Kafe iç mekanının tefriş, boya ve dekorasyon çalışmaları", Durum = "Yapıldı", Oncelik = "Yüksek", Kategori = "Mekan", BaslangicTarihi = new DateTime(2024, 2, 1), BitisTarihi = new DateTime(2024, 4, 15), TamamlanmaYuzdesi = 100, AtananKisi = "Mehmet Demir", OlusturmaTarihi = new DateTime(2024, 1, 10) },
+                new Gorev { Id = 6, ProjeId = 1, Baslik = "Tabela ve Dış Cephe Tasarımı", Aciklama = "Marka kimliğine uygun tabela ve dış cephe tasarımı", Durum = "Yapıldı", Oncelik = "Orta", Kategori = "Mekan", BaslangicTarihi = new DateTime(2024, 3, 15), BitisTarihi = new DateTime(2024, 4, 30), TamamlanmaYuzdesi = 100, AtananKisi = "Zeynep Arslan", OlusturmaTarihi = new DateTime(2024, 3, 1) },
+                new Gorev { Id = 7, ProjeId = 1, Baslik = "Espresso Makinesi Alımı", Aciklama = "La Marzocco GB5 espresso makinesi satın alımı ve montajı", Durum = "Yapıldı", Oncelik = "Kritik", Kategori = "Ekipman", BaslangicTarihi = new DateTime(2024, 3, 1), BitisTarihi = new DateTime(2024, 4, 10), TamamlanmaYuzdesi = 100, AtananKisi = "Mehmet Demir", OlusturmaTarihi = new DateTime(2024, 2, 15) },
+                new Gorev { Id = 8, ProjeId = 1, Baslik = "Mutfak Ekipmanları Temini", Aciklama = "Buzdolabı, fırın, mixer ve diğer mutfak ekipmanları alımı", Durum = "Yapıldı", Oncelik = "Yüksek", Kategori = "Ekipman", BaslangicTarihi = new DateTime(2024, 3, 5), BitisTarihi = new DateTime(2024, 4, 20), TamamlanmaYuzdesi = 100, AtananKisi = "Mehmet Demir", OlusturmaTarihi = new DateTime(2024, 2, 20) },
+                new Gorev { Id = 9, ProjeId = 1, Baslik = "Barista İşe Alım ve Eğitim", Aciklama = "Deneyimli 2 barista işe alımı ve ürün eğitimi", Durum = "Yapıldı", Oncelik = "Yüksek", Kategori = "Personel", BaslangicTarihi = new DateTime(2024, 4, 1), BitisTarihi = new DateTime(2024, 5, 15), TamamlanmaYuzdesi = 100, AtananKisi = "Fatma Kaya", OlusturmaTarihi = new DateTime(2024, 3, 20) },
+                new Gorev { Id = 10, ProjeId = 1, Baslik = "Garson ve Kasiyer İşe Alımı", Aciklama = "3 garson ve 1 kasiyer işe alımı", Durum = "Yapıldı", Oncelik = "Yüksek", Kategori = "Personel", BaslangicTarihi = new DateTime(2024, 4, 15), BitisTarihi = new DateTime(2024, 5, 20), TamamlanmaYuzdesi = 100, AtananKisi = "Fatma Kaya", OlusturmaTarihi = new DateTime(2024, 4, 1) },
+                new Gorev { Id = 11, ProjeId = 1, Baslik = "Menü Tasarımı ve Fiyatlandırma", Aciklama = "Kafe menüsünün oluşturulması, fiyat analizi ve baskısı", Durum = "Yapılıyor", Oncelik = "Yüksek", Kategori = "Menü", BaslangicTarihi = new DateTime(2024, 4, 20), BitisTarihi = new DateTime(2024, 5, 31), TamamlanmaYuzdesi = 70, AtananKisi = "Zeynep Arslan", OlusturmaTarihi = new DateTime(2024, 4, 10) },
+                new Gorev { Id = 12, ProjeId = 1, Baslik = "Tedarikçi Sözleşmeleri", Aciklama = "Kahve çekirdeği, süt ve diğer hammadde tedarikçileri ile sözleşme", Durum = "Yapılıyor", Oncelik = "Yüksek", Kategori = "Menü", BaslangicTarihi = new DateTime(2024, 5, 1), BitisTarihi = new DateTime(2024, 5, 25), TamamlanmaYuzdesi = 60, AtananKisi = "Ahmet Yılmaz", OlusturmaTarihi = new DateTime(2024, 4, 25) },
+                new Gorev { Id = 13, ProjeId = 1, Baslik = "Instagram ve Sosyal Medya Hesapları", Aciklama = "Marka sosyal medya hesaplarının oluşturulması ve içerik planı", Durum = "Yapılıyor", Oncelik = "Orta", Kategori = "Pazarlama", BaslangicTarihi = new DateTime(2024, 5, 1), BitisTarihi = new DateTime(2024, 5, 30), TamamlanmaYuzdesi = 80, AtananKisi = "Zeynep Arslan", OlusturmaTarihi = new DateTime(2024, 4, 28) },
+                new Gorev { Id = 14, ProjeId = 1, Baslik = "Açılış Lansman Etkinliği", Aciklama = "Davetli açılış günü organizasyonu ve medya duyurusu", Durum = "Yapılacak", Oncelik = "Yüksek", Kategori = "Pazarlama", BaslangicTarihi = new DateTime(2024, 6, 20), BitisTarihi = new DateTime(2024, 6, 30), TamamlanmaYuzdesi = 0, AtananKisi = "Zeynep Arslan", OlusturmaTarihi = new DateTime(2024, 5, 1) },
+                new Gorev { Id = 15, ProjeId = 1, Baslik = "Yazarkasa ve POS Sistemi", Aciklama = "Mali mühür ve POS cihazı kurulumu", Durum = "Yapılacak", Oncelik = "Kritik", Kategori = "Ruhsat & Yasal", BaslangicTarihi = new DateTime(2024, 6, 1), BitisTarihi = new DateTime(2024, 6, 15), TamamlanmaYuzdesi = 0, AtananKisi = "Ahmet Yılmaz", OlusturmaTarihi = new DateTime(2024, 5, 15) }
+            );
+
+            // EkipUyeleri Seed Data
+            modelBuilder.Entity<EkipUyesi>().HasData(
+                new EkipUyesi { Id = 1, ProjeId = 1, Ad = "Ahmet", Soyad = "Yılmaz", Email = "ahmet.yilmaz@kafe.com", Telefon = "0532 111 2233", Rol = "Proje Yöneticisi", Departman = "Yönetim", KatilimTarihi = new DateTime(2024, 1, 1), AktifMi = true },
+                new EkipUyesi { Id = 2, ProjeId = 1, Ad = "Fatma", Soyad = "Kaya", Email = "fatma.kaya@kafe.com", Telefon = "0533 222 3344", Rol = "Ekip Üyesi", Departman = "İnsan Kaynakları", KatilimTarihi = new DateTime(2024, 1, 5), AktifMi = true },
+                new EkipUyesi { Id = 3, ProjeId = 1, Ad = "Mehmet", Soyad = "Demir", Email = "mehmet.demir@kafe.com", Telefon = "0535 333 4455", Rol = "Ekip Üyesi", Departman = "Teknik Operasyon", KatilimTarihi = new DateTime(2024, 1, 10), AktifMi = true },
+                new EkipUyesi { Id = 4, ProjeId = 1, Ad = "Zeynep", Soyad = "Arslan", Email = "zeynep.arslan@kafe.com", Telefon = "0536 444 5566", Rol = "Ekip Üyesi", Departman = "Pazarlama & Tasarım", KatilimTarihi = new DateTime(2024, 1, 15), AktifMi = true },
+                new EkipUyesi { Id = 5, ProjeId = 1, Ad = "Dr. Kemal", Soyad = "Şahin", Email = "kemal.sahin@hukuk.com", Telefon = "0212 555 6677", Rol = "Danışman", Departman = "Hukuk", KatilimTarihi = new DateTime(2024, 1, 3), AktifMi = true }
+            );
+
+            // ButceKalemleri Seed Data
+            modelBuilder.Entity<ButceKalemi>().HasData(
+                new ButceKalemi { Id = 1, ProjeId = 1, Kategori = "Kira", Ad = "Beşiktaş Mekan Kira Bedeli (6 Ay)", Aciklama = "Aylık 30.000 ₺ x 6 ay = 180.000 ₺", PlanlananTutar = 180000, GerceklesenTutar = 180000, HarcamaTarihi = new DateTime(2024, 1, 15), Tedarikci = "Bircan Emlak", Durum = "Ödendi" },
+                new ButceKalemi { Id = 2, ProjeId = 1, Kategori = "Tadilat & Dekorasyon", Ad = "İç Mekan Tadilat ve Dizayn", Aciklama = "Boya, kaplama, aydınlatma ve mobilya dahil", PlanlananTutar = 150000, GerceklesenTutar = 165000, HarcamaTarihi = new DateTime(2024, 4, 15), Tedarikci = "Dekor İç Mimarlık A.Ş.", Durum = "Ödendi" },
+                new ButceKalemi { Id = 3, ProjeId = 1, Kategori = "Ekipman", Ad = "Espresso Makinesi - La Marzocco GB5", Aciklama = "Profesyonel 2 gruplu espresso makinesi + öğütücü", PlanlananTutar = 75000, GerceklesenTutar = 72000, HarcamaTarihi = new DateTime(2024, 4, 10), Tedarikci = "Kahve Dünyası Ekipman", Durum = "Ödendi" },
+                new ButceKalemi { Id = 4, ProjeId = 1, Kategori = "Ekipman", Ad = "Mutfak Ekipmanları", Aciklama = "Endüstriyel buzdolabı, fırın, mikser seti", PlanlananTutar = 45000, GerceklesenTutar = 26000, HarcamaTarihi = new DateTime(2024, 4, 20), Tedarikci = "Endüstriyel Mutfak A.Ş.", Durum = "Ödendi" },
+                new ButceKalemi { Id = 5, ProjeId = 1, Kategori = "Personel", Ad = "Personel Maaşları (3 Ay)", Aciklama = "2 barista + 3 garson + 1 kasiyer maaş ödemeleri", PlanlananTutar = 90000, GerceklesenTutar = 85000, HarcamaTarihi = null, Tedarikci = null, Durum = "Onaylandı" },
+                new ButceKalemi { Id = 6, ProjeId = 1, Kategori = "Hammadde & Stok", Ad = "İlk Stok Alımı", Aciklama = "Kahve çekirdeği, süt, şeker, bardak ve ambalaj malzemeleri", PlanlananTutar = 40000, GerceklesenTutar = 38000, HarcamaTarihi = new DateTime(2024, 5, 20), Tedarikci = "Kolombiya Kahve İthalat", Durum = "Ödendi" },
+                new ButceKalemi { Id = 7, ProjeId = 1, Kategori = "Pazarlama", Ad = "Sosyal Medya ve Açılış Kampanyası", Aciklama = "Instagram reklamları, açılış broşürleri ve hediye çekilişi", PlanlananTutar = 20000, GerceklesenTutar = 15000, HarcamaTarihi = null, Tedarikci = "Dijital Ajans Pro", Durum = "Onaylandı" },
+                new ButceKalemi { Id = 8, ProjeId = 1, Kategori = "Lisans & Ruhsat", Ad = "Yasal Ruhsat ve Sertifikalar", Aciklama = "İşyeri açma ruhsatı, gıda sertifikası, yazarkasa, noter masrafları", PlanlananTutar = 15000, GerceklesenTutar = 18000, HarcamaTarihi = new DateTime(2024, 3, 1), Tedarikci = null, Durum = "Ödendi" }
+            );
+
+            // Milestone Seed Data
+            modelBuilder.Entity<Milestone>().HasData(
+                new Milestone { Id = 1, ProjeId = 1, Baslik = "Ruhsat & Lisans Tamamlandı", Aciklama = "Tüm yasal izin ve sertifikaların alınması", HedefTarih = new DateTime(2024, 2, 28), TamamlanmaTarihi = new DateTime(2024, 2, 25), Tamamlandi = true, Renk = "#10b981" },
+                new Milestone { Id = 2, ProjeId = 1, Baslik = "Mekan Hazır", Aciklama = "Tadilat, dekorasyon ve tabela tamamlandı", HedefTarih = new DateTime(2024, 4, 30), TamamlanmaTarihi = new DateTime(2024, 4, 28), Tamamlandi = true, Renk = "#10b981" },
+                new Milestone { Id = 3, ProjeId = 1, Baslik = "Ekipman Kurulumu Bitti", Aciklama = "Tüm ekipmanlar kuruldu ve test edildi", HedefTarih = new DateTime(2024, 5, 15), TamamlanmaTarihi = new DateTime(2024, 5, 10), Tamamlandi = true, Renk = "#10b981" },
+                new Milestone { Id = 4, ProjeId = 1, Baslik = "Personel Eğitimi Tamamlandı", Aciklama = "Tüm personel işe alındı ve eğitildi", HedefTarih = new DateTime(2024, 5, 31), TamamlanmaTarihi = null, Tamamlandi = false, Renk = "#f59e0b" },
+                new Milestone { Id = 5, ProjeId = 1, Baslik = "Deneme İşletmesi", Aciklama = "Davetli misafirlerle 1 haftalık deneme işletmesi", HedefTarih = new DateTime(2024, 6, 15), TamamlanmaTarihi = null, Tamamlandi = false, Renk = "#6366f1" },
+                new Milestone { Id = 6, ProjeId = 1, Baslik = "GRAND OPENING 🎉", Aciklama = "Resmi açılış töreni ve genel hizmet başlangıcı", HedefTarih = new DateTime(2024, 6, 30), TamamlanmaTarihi = null, Tamamlandi = false, Renk = "#ef4444" }
+            );
+        }
+    }
+}
+
+
+
+================================================================================
+DOSYA: backend/CafeProject.DataAccess/Repositories/GenericRepository.cs
+================================================================================
+using CafeProject.Core.Interfaces;
+using CafeProject.DataAccess.Context;
+using Microsoft.EntityFrameworkCore;
+
+namespace CafeProject.DataAccess.Repositories
+{
+    public class GenericRepository<T> : IRepository<T> where T : class
+    {
+        protected readonly CafeDbContext _context;
+        protected readonly DbSet<T> _dbSet;
+
+        public GenericRepository(CafeDbContext context)
+        {
+            _context = context;
+            _dbSet = context.Set<T>();
+        }
+
+        public async Task<List<T>> GetAllAsync()
+        {
+            return await _dbSet.ToListAsync();
+        }
+
+        public async Task<T?> GetByIdAsync(int id)
+        {
+            return await _dbSet.FindAsync(id);
+        }
+
+        public async Task AddAsync(T entity)
+        {
+            await _dbSet.AddAsync(entity);
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task UpdateAsync(T entity)
+        {
+            _context.Entry(entity).State = EntityState.Modified;
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            var entity = await GetByIdAsync(id);
+            if (entity != null)
+            {
+                _dbSet.Remove(entity);
+                await _context.SaveChangesAsync();
+            }
+        }
+    }
+}
+
+
+
+================================================================================
+DOSYA: backend/CafeProject.DataAccess/Repositories/Repositories.cs
+================================================================================
+using CafeProject.Core.Interfaces;
+using CafeProject.DataAccess.Context;
+using CafeProject.Entities.Concrete;
+using Microsoft.EntityFrameworkCore;
+
+namespace CafeProject.DataAccess.Repositories
+{
+    public class ProjeRepository : GenericRepository<Proje>, IProjeRepository
+    {
+        public ProjeRepository(CafeDbContext context) : base(context) { }
+
+        public async Task<List<Proje>> GetWithDetailsAsync()
+        {
+            return await _dbSet
+                .Include(p => p.Gorevler)
+                .Include(p => p.EkipUyeleri)
+                .Include(p => p.ButceKalemleri)
+                .Include(p => p.Milestoneler)
+                .ToListAsync();
+        }
+
+        public async Task<Proje?> GetWithDetailsByIdAsync(int id)
+        {
+            return await _dbSet
+                .Include(p => p.Gorevler)
+                .Include(p => p.EkipUyeleri)
+                .Include(p => p.ButceKalemleri)
+                .Include(p => p.Milestoneler)
+                .FirstOrDefaultAsync(p => p.Id == id);
+        }
+    }
+
+    public class GorevRepository : GenericRepository<Gorev>, IGorevRepository
+    {
+        public GorevRepository(CafeDbContext context) : base(context) { }
+
+        public async Task<List<Gorev>> GetByProjeIdAsync(int projeId)
+        {
+            return await _dbSet
+                .Where(g => g.ProjeId == projeId)
+                .OrderByDescending(g => g.OlusturmaTarihi)
+                .ToListAsync();
+        }
+    }
+
+    public class EkipUyesiRepository : GenericRepository<EkipUyesi>, IEkipUyesiRepository
+    {
+        public EkipUyesiRepository(CafeDbContext context) : base(context) { }
+
+        public async Task<List<EkipUyesi>> GetByProjeIdAsync(int projeId)
+        {
+            return await _dbSet
+                .Where(e => e.ProjeId == projeId && e.AktifMi)
+                .ToListAsync();
+        }
+    }
+
+    public class ButceKalemiRepository : GenericRepository<ButceKalemi>, IButceKalemiRepository
+    {
+        public ButceKalemiRepository(CafeDbContext context) : base(context) { }
+
+        public async Task<List<ButceKalemi>> GetByProjeIdAsync(int projeId)
+        {
+            return await _dbSet
+                .Where(b => b.ProjeId == projeId)
+                .ToListAsync();
+        }
+    }
+
+    public class MilestoneRepository : GenericRepository<Milestone>, IMilestoneRepository
+    {
+        public MilestoneRepository(CafeDbContext context) : base(context) { }
+
+        public async Task<List<Milestone>> GetByProjeIdAsync(int projeId)
+        {
+            return await _dbSet
+                .Where(m => m.ProjeId == projeId)
+                .OrderBy(m => m.HedefTarih)
+                .ToListAsync();
+        }
+    }
+}
